@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>πensa — Repositorio Educativo de Matemáticas</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <img src="logo-piensa.png" alt="πensa" class="nav-logo-img" />
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="unidades.html" class="nav-link">Contenidos</a></li>
+        <li><a href="#recursos" class="nav-link">Recursos</a></li>
+        <li><a href="#acerca" class="nav-link">Nosotros</a></li>
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn-login">
+          <i class="fa-regular fa-user"></i> Iniciar sesión
+        </a>
+        <a href="login.html" class="btn-primary-nav">Empezar gratis</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <img src="logo-salesianos.png" alt="" class="hero-badge-logo" />
+          U.E.S. Sánchez y Cifuentes &nbsp;·&nbsp; 1.° Bachillerato
+        </div>
+
+        <h1 class="hero-title">
+          Aprende matemáticas<br />
+          <span class="title-accent">de otra manera.</span>
+        </h1>
+
+        <p class="hero-desc">
+          Guías, videos, ejercicios y recursos interactivos diseñados para que domines el álgebra, funciones, geometría y más. Todo en un solo lugar.
+        </p>
+
+        <!-- BUSCADOR -->
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="searchInput" placeholder="Busca un tema: álgebra, funciones, trigonometría…" />
+          <button class="btn-search" onclick="handleSearch()">Buscar</button>
+        </div>
+
+        <div class="search-tags">
+          <span class="tag" onclick="quickSearch('álgebra')">Álgebra</span>
+          <span class="tag" onclick="quickSearch('funciones')">Funciones</span>
+          <span class="tag" onclick="quickSearch('geometría')">Geometría</span>
+          <span class="tag" onclick="quickSearch('estadística')">Estadística</span>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>+120</strong>
+            <span>Recursos</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <strong>8</strong>
+            <span>Unidades</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <strong>100%</strong>
+            <span>Gratuito</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card-main">
+          <div class="hcard-header">
+            <span class="hcard-dot red"></span>
+            <span class="hcard-dot yellow"></span>
+            <span class="hcard-dot green"></span>
+            <span class="hcard-label">Funciones Cuadráticas</span>
+          </div>
+          <div class="hcard-body">
+            <div class="formula-display">
+              <span class="formula">f(x) = ax² + bx + c</span>
+            </div>
+            <div class="mini-graph">
+              <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="curveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#FF6B35;stop-opacity:0.8"/>
+                    <stop offset="100%" style="stop-color:#FF9A3C;stop-opacity:0.8"/>
+                  </linearGradient>
+                </defs>
+                <!-- Axes -->
+                <line x1="10" y1="110" x2="190" y2="110" stroke="#334155" stroke-width="1.5"/>
+                <line x1="100" y1="5" x2="100" y2="115" stroke="#334155" stroke-width="1.5"/>
+                <!-- Parabola path -->
+                <path d="M 15,105 Q 100,10 185,105" stroke="url(#curveGrad)" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <!-- Vertex dot -->
+                <circle cx="100" cy="10" r="4" fill="#FF6B35"/>
+                <!-- Arrow heads -->
+                <polygon points="100,3 96,11 104,11" fill="#334155"/>
+                <polygon points="193,110 185,106 185,114" fill="#334155"/>
+              </svg>
+            </div>
+            <div class="hcard-tags">
+              <span>Vértice</span><span>Discriminante</span><span>Raíces</span>
+            </div>
+          </div>
+          <div class="hcard-footer">
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" style="width: 65%"></div>
+            </div>
+            <span class="progress-label">65% completado</span>
+          </div>
+        </div>
+
+        <!-- Floating badges -->
+        <div class="float-badge badge-video">
+          <i class="fa-brands fa-youtube"></i>
+          <span>Video explicativo</span>
+        </div>
+        <div class="float-badge badge-pdf">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span>Guía PDF lista</span>
+        </div>
+        <div class="float-badge badge-check">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>Ejercicio resuelto</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STRIP DE TEMAS ===== -->
+  <div class="topics-strip">
+    <div class="strip-inner">
+      <span><i class="fa-solid fa-infinity"></i> Álgebra</span>
+      <span><i class="fa-solid fa-chart-line"></i> Funciones</span>
+      <span><i class="fa-solid fa-shapes"></i> Geometría</span>
+      <span><i class="fa-solid fa-calculator"></i> Trigonometría</span>
+      <span><i class="fa-solid fa-chart-pie"></i> Estadística</span>
+      <span><i class="fa-solid fa-superscript"></i> Logaritmos</span>
+      <span><i class="fa-solid fa-divide"></i> Límites</span>
+      <span><i class="fa-solid fa-arrow-trend-up"></i> Derivadas</span>
+    </div>
+  </div>
+
+  <!-- ===== SECCIÓN CONTENIDOS ===== -->
+  <section class="section contenidos" id="contenidos">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-tag">Unidades del curso</div>
+        <h2 class="section-title">Explora el contenido</h2>
+        <p class="section-sub">Organizado por unidades, cada tema incluye teoría, ejemplos y práctica.</p>
+      </div>
+
+      <div class="units-grid">
+        <!-- Unidad 1 -->
+        <div class="unit-card" data-unit="1">
+          <div class="unit-icon" style="background: linear-gradient(135deg,#667eea,#764ba2)">
+            <i class="fa-solid fa-infinity"></i>
+          </div>
+          <div class="unit-info">
+            <span class="unit-number">Unidad 01</span>
+            <h3>Álgebra</h3>
+            <p>Expresiones algebraicas, factorización, ecuaciones y sistemas.</p>
+            <div class="unit-meta">
+              <span><i class="fa-solid fa-book-open"></i> 14 guías</span>
+              <span><i class="fa-brands fa-youtube"></i> 8 videos</span>
+            </div>
+          </div>
+          <a href="contenido.html?unit=algebra" class="unit-cta">Ver unidad <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <!-- Unidad 2 -->
+        <div class="unit-card" data-unit="2">
+          <div class="unit-icon" style="background: linear-gradient(135deg,#f093fb,#f5576c)">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <div class="unit-info">
+            <span class="unit-number">Unidad 02</span>
+            <h3>Funciones</h3>
+            <p>Funciones lineales, cuadráticas, exponenciales y logarítmicas.</p>
+            <div class="unit-meta">
+              <span><i class="fa-solid fa-book-open"></i> 18 guías</span>
+              <span><i class="fa-brands fa-youtube"></i> 12 videos</span>
+            </div>
+          </div>
+          <a href="contenido.html?unit=funciones" class="unit-cta">Ver unidad <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <!-- Unidad 3 -->
+        <div class="unit-card" data-unit="3">
+          <div class="unit-icon" style="background: linear-gradient(135deg,#4facfe,#00f2fe)">
+            <i class="fa-solid fa-shapes"></i>
+          </div>
+          <div class="unit-info">
+            <span class="unit-number">Unidad 03</span>
+            <h3>Geometría Analítica</h3>
+            <p>Rectas, cónicas, circunferencias y parábolas en el plano.</p>
+            <div class="unit-meta">
+              <span><i class="fa-solid fa-book-open"></i> 11 guías</span>
+              <span><i class="fa-brands fa-youtube"></i> 9 videos</span>
+            </div>
+          </div>
+          <a href="contenido.html?unit=geometria" class="unit-cta">Ver unidad <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <!-- Unidad 4 -->
+        <div class="unit-card" data-unit="4">
+          <div class="unit-icon" style="background: linear-gradient(135deg,#43e97b,#38f9d7)">
+            <i class="fa-solid fa-calculator"></i>
+          </div>
+          <div class="unit-info">
+            <span class="unit-number">Unidad 04</span>
+            <h3>Trigonometría</h3>
+            <p>Razones trigonométricas, identidades y resolución de triángulos.</p>
+            <div class="unit-meta">
+              <span><i class="fa-solid fa-book-open"></i> 10 guías</span>
+              <span><i class="fa-brands fa-youtube"></i> 7 videos</span>
+            </div>
+          </div>
+          <a href="contenido.html?unit=trigonometria" class="unit-cta">Ver unidad <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <!-- Unidad 5 -->
+        <div class="unit-card" data-unit="5">
+          <div class="unit-icon" style="background: linear-gradient(135deg,#fa709a,#fee140)">
+            <i class="fa-solid fa-superscript"></i>
+          </div>
+          <div class="unit-info">
+            <span class="unit-number">Unidad 05</span>
+            <h3>Logaritmos</h3>
+            <p>Propiedades logarítmicas, ecuaciones exponenciales y aplicaciones.</p>
+            <div class="unit-meta">
+              <span><i class="fa-solid fa-book-open"></i> 9 guías</span>
+              <span><i class="fa-brands fa-youtube"></i> 6 videos</span>
+            </div>
+          </div>
+          <a href="contenido.html?unit=logaritmos" class="unit-cta">Ver unidad <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <!-- Unidad 6 -->
+        <div class="unit-card" data-unit="6">
+          <div class="unit-icon" style="background: linear-gradient(135deg,#a18cd1,#fbc2eb)">
+            <i class="fa-solid fa-chart-pie"></i>
+          </div>
+          <div class="unit-info">
+            <span class="unit-number">Unidad 06</span>
+            <h3>Estadística</h3>
+            <p>Medidas de tendencia central, dispersión y probabilidad básica.</p>
+            <div class="unit-meta">
+              <span><i class="fa-solid fa-book-open"></i> 12 guías</span>
+              <span><i class="fa-brands fa-youtube"></i> 8 videos</span>
+            </div>
+          </div>
+          <a href="contenido.html?unit=estadistica" class="unit-cta">Ver unidad <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECCIÓN RECURSOS ===== -->
+  <section class="section recursos-section" id="recursos">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-tag">Biblioteca de recursos</div>
+        <h2 class="section-title">Todo lo que necesitas</h2>
+        <p class="section-sub">Accede a videos, guías, ejercicios y materiales descargables en un clic.</p>
+      </div>
+
+      <!-- FILTROS -->
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="video">Videos</button>
+        <button class="filter-btn" data-filter="guia">Guías</button>
+        <button class="filter-btn" data-filter="ejercicio">Ejercicios</button>
+        <button class="filter-btn" data-filter="pdf">PDFs</button>
+      </div>
+
+      <div class="recursos-grid" id="recursosGrid">
+
+        <!-- VIDEO 1 -->
+        <div class="recurso-card" data-type="video">
+          <div class="card-thumb video-thumb">
+            <img src="https://img.youtube.com/vi/kUDn8KCQO5Q/hqdefault.jpg" alt="Video álgebra" onerror="this.style.display='none'"/>
+            <div class="thumb-overlay">
+              <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+            </div>
+            <span class="card-type-badge video-badge"><i class="fa-brands fa-youtube"></i> Video</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-unit">Álgebra</span>
+              <span class="card-time"><i class="fa-regular fa-clock"></i> 18 min</span>
+            </div>
+            <h4>Factorización: Todos los casos explicados</h4>
+            <p>Aprende todos los métodos de factorización con ejemplos paso a paso.</p>
+            <a href="#" class="card-link" onclick="openVideo('kUDn8KCQO5Q', 'Factorización'); return false;">
+              Ver ahora <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- VIDEO 2 -->
+        <div class="recurso-card" data-type="video">
+          <div class="card-thumb video-thumb">
+            <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg" alt="Video funciones" onerror="this.style.display='none'"/>
+            <div class="thumb-overlay">
+              <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+            </div>
+            <span class="card-type-badge video-badge"><i class="fa-brands fa-youtube"></i> Video</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-unit">Funciones</span>
+              <span class="card-time"><i class="fa-regular fa-clock"></i> 24 min</span>
+            </div>
+            <h4>Funciones cuadráticas desde cero</h4>
+            <p>Domina las funciones cuadráticas: vértice, raíces y gráfica.</p>
+            <a href="#" class="card-link" onclick="openVideo('dQw4w9WgXcQ', 'Funciones cuadráticas'); return false;">
+              Ver ahora <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- GUÍA 1 -->
+        <div class="recurso-card" data-type="guia">
+          <div class="card-thumb guia-thumb">
+            <div class="thumb-illustration">
+              <i class="fa-solid fa-book-open"></i>
+              <div class="thumb-lines">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <span class="card-type-badge guia-badge"><i class="fa-solid fa-book-open"></i> Guía</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-unit">Álgebra</span>
+              <span class="card-time"><i class="fa-solid fa-layer-group"></i> 15 págs.</span>
+            </div>
+            <h4>Guía completa de ecuaciones de 2.° grado</h4>
+            <p>Teoría, fórmula cuadrática, discriminante y aplicaciones.</p>
+            <a href="recursos/guia-ecuaciones.html" class="card-link">
+              Estudiar <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- EJERCICIO 1 -->
+        <div class="recurso-card" data-type="ejercicio">
+          <div class="card-thumb ejercicio-thumb">
+            <div class="thumb-illustration">
+              <i class="fa-solid fa-pen-to-square"></i>
+              <div class="thumb-math">
+                <span>∫</span><span>Σ</span><span>√</span>
+              </div>
+            </div>
+            <span class="card-type-badge ejercicio-badge"><i class="fa-solid fa-pen-to-square"></i> Ejercicios</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-unit">Trigonometría</span>
+              <span class="card-time"><i class="fa-solid fa-list-check"></i> 20 ejercicios</span>
+            </div>
+            <h4>Banco de problemas: Razones trigonométricas</h4>
+            <p>Ejercicios resueltos y propuestos con distintos niveles de dificultad.</p>
+            <a href="recursos/ejercicios-trig.html" class="card-link">
+              Practicar <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- PDF 1 -->
+        <div class="recurso-card" data-type="pdf">
+          <div class="card-thumb pdf-thumb">
+            <div class="thumb-illustration">
+              <i class="fa-solid fa-file-pdf"></i>
+              <span class="pdf-pages">12<br/><small>págs</small></span>
+            </div>
+            <span class="card-type-badge pdf-badge"><i class="fa-solid fa-file-pdf"></i> PDF</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-unit">Estadística</span>
+              <span class="card-time"><i class="fa-solid fa-download"></i> Descargable</span>
+            </div>
+            <h4>Formulario: Estadística y Probabilidad</h4>
+            <p>Todas las fórmulas esenciales en un resumen imprimible.</p>
+            <a href="#" class="card-link btn-download" onclick="simulateDownload(this); return false;">
+              Descargar <i class="fa-solid fa-download"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- PDF 2 -->
+        <div class="recurso-card" data-type="pdf">
+          <div class="card-thumb pdf-thumb">
+            <div class="thumb-illustration">
+              <i class="fa-solid fa-file-pdf"></i>
+              <span class="pdf-pages">8<br/><small>págs</small></span>
+            </div>
+            <span class="card-type-badge pdf-badge"><i class="fa-solid fa-file-pdf"></i> PDF</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-unit">Geometría</span>
+              <span class="card-time"><i class="fa-solid fa-download"></i> Descargable</span>
+            </div>
+            <h4>Cuestionario: Geometría Analítica</h4>
+            <p>Prueba de evaluación con soluciones incluidas al final.</p>
+            <a href="#" class="card-link btn-download" onclick="simulateDownload(this); return false;">
+              Descargar <i class="fa-solid fa-download"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="ver-mas-wrap">
+        <a href="recursos.html" class="btn-ver-mas">
+          Ver todos los recursos <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECCIÓN DESTACADA (CTA) ===== -->
+  <section class="cta-section">
+    <div class="cta-bg">
+      <div class="cta-blob"></div>
+    </div>
+    <div class="cta-container">
+      <div class="cta-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+      <h2>¿Listo para aprender sin límites?</h2>
+      <p>Accede a todos los recursos, guías y videos de forma completamente gratuita. Sin registros complicados.</p>
+      <div class="cta-actions">
+        <a href="contenido.html" class="btn-cta-primary">Explorar contenidos</a>
+        <a href="#recursos" class="btn-cta-outline">Ver recursos</a>
+      </div>
+      <div class="cta-feature-list">
+        <span><i class="fa-solid fa-check"></i> 100% gratuito</span>
+        <span><i class="fa-solid fa-check"></i> Sin publicidad</span>
+        <span><i class="fa-solid fa-check"></i> Siempre actualizado</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECCIÓN ACERCA ===== -->
+  <section class="section acerca-section" id="acerca">
+    <div class="section-container">
+      <div class="acerca-grid">
+        <div class="acerca-content">
+          <div class="section-tag">Acerca de πensa</div>
+          <h2 class="section-title left-align">Un espacio creado<br/>para estudiantes.</h2>
+          <p>πensa nació con una idea sencilla: que cualquier estudiante de bachillerato pueda acceder a recursos de calidad, organizados y actualizados, sin importar dónde estudie.</p>
+          <p>Creamos materiales diseñados para el currículo de 1.° de Bachillerato, combinando rigor matemático con una experiencia de aprendizaje moderna e intuitiva.</p>
+
+          <div class="valores-grid">
+            <div class="valor-item">
+              <div class="valor-icon"><i class="fa-solid fa-rocket"></i></div>
+              <div>
+                <strong>Aprendizaje activo</strong>
+                <p>No solo teoría: ejercicios, retos y práctica constante.</p>
+              </div>
+            </div>
+            <div class="valor-item">
+              <div class="valor-icon"><i class="fa-solid fa-eye"></i></div>
+              <div>
+                <strong>Visual y claro</strong>
+                <p>Explicaciones que se entienden a la primera.</p>
+              </div>
+            </div>
+            <div class="valor-item">
+              <div class="valor-icon"><i class="fa-solid fa-lock-open"></i></div>
+              <div>
+                <strong>Siempre accesible</strong>
+                <p>Gratuito, en línea y compatible con cualquier dispositivo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acerca-visual">
+          <div class="acerca-card-stack">
+            <div class="acard acard-1">
+              <i class="fa-solid fa-chart-line"></i>
+              <span>Estadísticas de progreso</span>
+            </div>
+            <div class="acard acard-2">
+              <div class="acard-stat">
+                <strong>94%</strong>
+                <span>de usuarios aprueban</span>
+              </div>
+            </div>
+            <div class="acard acard-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <p>"La mejor plataforma de matemáticas que he encontrado."</p>
+              <small>— Valeria M., estudiante</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <!-- STRIP INSTITUCIONAL -->
+    <div class="footer-institutions">
+      <div class="fi-inner">
+        <span class="fi-label">Proyecto desarrollado en</span>
+        <div class="fi-logos">
+          <div class="fi-logo-item">
+            <img src="logo-salesianos.png" alt="Salesianos Don Bosco Ecuador" />
+          </div>
+          <div class="fi-divider"></div>
+          <div class="fi-logo-item fi-logo-wide">
+            <img src="logo-sanchez.png" alt="Unidad Educativa Salesiana Sánchez y Cifuentes" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo-link">
+          <img src="logo-piensa.png" alt="πensa" class="footer-logo-img" />
+        </a>
+        <p>Repositorio educativo de matemáticas para estudiantes de 1.° de Bachillerato.</p>
+        <div class="social-links">
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h5>Contenidos</h5>
+          <a href="#">Álgebra</a>
+          <a href="#">Funciones</a>
+          <a href="#">Geometría</a>
+          <a href="#">Trigonometría</a>
+          <a href="#">Estadística</a>
+        </div>
+        <div class="footer-col">
+          <h5>Recursos</h5>
+          <a href="#">Videos</a>
+          <a href="#">Guías de estudio</a>
+          <a href="#">Ejercicios</a>
+          <a href="#">PDFs descargables</a>
+        </div>
+        <div class="footer-col">
+          <h5>Plataforma</h5>
+          <a href="#">Blog</a>
+          <a href="#">Acerca de</a>
+          <a href="#">Contacto</a>
+          <a href="#">Política de privacidad</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 πensa. Hecho con <i class="fa-solid fa-heart" style="color:#FF6B35"></i> para estudiantes ecuatorianos.</p>
+    </div>
+  </footer>
+
+  <!-- ===== MODAL VIDEO ===== -->
+  <div class="video-modal" id="videoModal">
+    <div class="modal-backdrop" onclick="closeVideo()"></div>
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeVideo()"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-title" id="modalTitle">Cargando video...</div>
+      <div class="video-wrapper">
+        <iframe id="videoFrame" src="" frameborder="0" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST NOTIFICATION ===== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

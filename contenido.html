@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contenidos — πensa</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    .page-hero {
+      background: var(--navy);
+      padding: 9rem 2rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .page-hero-content { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+    .page-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: var(--white); letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+    .page-hero h1 em { color: var(--orange); font-style: normal; font-family: 'DM Serif Display', serif; }
+    .page-hero p { color: rgba(255,255,255,0.55); font-size: 1rem; }
+
+    .contenido-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2rem;
+      max-width: 1280px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      position: sticky;
+      top: 90px;
+      height: fit-content;
+    }
+
+    .sidebar-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 0.75rem; padding: 0 0.5rem; }
+
+    .sidebar-menu { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 2rem; }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--gray-600);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .sidebar-link:hover, .sidebar-link.active {
+      background: var(--orange-glow);
+      color: var(--orange);
+      border: 1px solid rgba(255,107,53,0.15);
+    }
+
+    .sidebar-link i { width: 18px; text-align: center; }
+
+    .sidebar-progress {
+      background: var(--gray-100);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+
+    .sp-title { font-size: 0.82rem; font-weight: 700; color: var(--navy); margin-bottom: 0.75rem; }
+    .sp-bar-wrap { height: 6px; background: var(--gray-200); border-radius: 100px; overflow: hidden; margin-bottom: 0.5rem; }
+    .sp-bar-fill { height: 100%; background: linear-gradient(90deg, var(--orange), #ff9a3c); border-radius: 100px; width: 35%; }
+    .sp-label { font-size: 0.75rem; color: var(--gray-400); }
+
+    /* MAIN CONTENT */
+    .content-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .content-header h2 { font-size: 1.4rem; font-weight: 800; color: var(--navy); }
+
+    .view-toggle { display: flex; gap: 0.3rem; }
+    .toggle-btn {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--gray-200);
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--gray-400);
+      transition: var(--transition);
+    }
+    .toggle-btn.active, .toggle-btn:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* LESSON CARDS */
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .lesson-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(255,107,53,0.25);
+    }
+
+    .lc-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.75rem; }
+    .lc-icon { width: 40px; height: 40px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+    .lc-status { font-size: 0.7rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 100px; }
+    .lc-status.done { background: #dcfce7; color: #16a34a; }
+    .lc-status.pending { background: var(--gray-100); color: var(--gray-400); }
+    .lc-status.new { background: rgba(255,107,53,0.1); color: var(--orange); }
+
+    .lesson-card h4 { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 0.35rem; }
+    .lesson-card p { font-size: 0.8rem; color: var(--gray-600); margin-bottom: 1rem; }
+
+    .lc-meta { display: flex; gap: 0.75rem; font-size: 0.73rem; color: var(--gray-400); }
+    .lc-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+    @media (max-width: 900px) {
+      .contenido-layout { grid-template-columns: 1fr; }
+      .sidebar { position: relative; top: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo"><span class="logo-pi">π</span>ensa</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#contenidos" class="nav-link">Contenidos</a></li>
+        <li><a href="index.html#recursos" class="nav-link">Recursos</a></li>
+        <li><a href="index.html#acerca" class="nav-link">Nosotros</a></li>
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn-primary-nav">Mi cuenta</a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <div class="section-tag">1.° Bachillerato</div>
+      <h1>Contenidos <em>matemáticos</em></h1>
+      <p>Explora todas las unidades, lecciones y recursos organizados por tema.</p>
+    </div>
+  </section>
+
+  <!-- LAYOUT -->
+  <div class="contenido-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-title">Unidades</div>
+      <nav class="sidebar-menu">
+        <div class="sidebar-link active" onclick="filterUnit('algebra')">
+          <i class="fa-solid fa-infinity" style="color:#667eea"></i> Álgebra
+        </div>
+        <div class="sidebar-link" onclick="filterUnit('funciones')">
+          <i class="fa-solid fa-chart-line" style="color:#f5576c"></i> Funciones
+        </div>
+        <div class="sidebar-link" onclick="filterUnit('geometria')">
+          <i class="fa-solid fa-shapes" style="color:#4facfe"></i> Geometría Analítica
+        </div>
+        <div class="sidebar-link" onclick="filterUnit('trigonometria')">
+          <i class="fa-solid fa-calculator" style="color:#43e97b"></i> Trigonometría
+        </div>
+        <div class="sidebar-link" onclick="filterUnit('logaritmos')">
+          <i class="fa-solid fa-superscript" style="color:#fa709a"></i> Logaritmos
+        </div>
+        <div class="sidebar-link" onclick="filterUnit('estadistica')">
+          <i class="fa-solid fa-chart-pie" style="color:#a18cd1"></i> Estadística
+        </div>
+      </nav>
+
+      <div class="sidebar-progress">
+        <div class="sp-title">Tu progreso</div>
+        <div class="sp-bar-wrap"><div class="sp-bar-fill"></div></div>
+        <div class="sp-label">35% del curso completado</div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main>
+      <div class="content-header">
+        <h2 id="contentTitle">Álgebra</h2>
+        <div class="view-toggle">
+          <button class="toggle-btn active" title="Vista cuadrícula"><i class="fa-solid fa-grip"></i></button>
+          <button class="toggle-btn" title="Vista lista"><i class="fa-solid fa-list"></i></button>
+        </div>
+      </div>
+
+      <div class="lessons-grid" id="lessonsGrid">
+
+        <div class="lesson-card">
+          <div class="lc-top">
+            <div class="lc-icon" style="background:#ede9fe"><i class="fa-solid fa-square-root-variable" style="color:#7c3aed"></i></div>
+            <span class="lc-status done">✓ Completado</span>
+          </div>
+          <h4>Expresiones algebraicas</h4>
+          <p>Monomios, polinomios y operaciones básicas.</p>
+          <div class="lc-meta">
+            <span><i class="fa-regular fa-clock"></i> 20 min</span>
+            <span><i class="fa-brands fa-youtube"></i> 1 video</span>
+            <span><i class="fa-solid fa-file-pdf"></i> PDF</span>
+          </div>
+        </div>
+
+        <div class="lesson-card">
+          <div class="lc-top">
+            <div class="lc-icon" style="background:#fef3c7"><i class="fa-solid fa-divide" style="color:#d97706"></i></div>
+            <span class="lc-status done">✓ Completado</span>
+          </div>
+          <h4>Factorización</h4>
+          <p>Factor común, diferencia de cuadrados y trinomios.</p>
+          <div class="lc-meta">
+            <span><i class="fa-regular fa-clock"></i> 35 min</span>
+            <span><i class="fa-brands fa-youtube"></i> 2 videos</span>
+            <span><i class="fa-solid fa-pen-to-square"></i> 15 ejercicios</span>
+          </div>
+        </div>
+
+        <div class="lesson-card">
+          <div class="lc-top">
+            <div class="lc-icon" style="background:#dbeafe"><i class="fa-solid fa-equals" style="color:#2563eb"></i></div>
+            <span class="lc-status new">Nuevo</span>
+          </div>
+          <h4>Ecuaciones de 1.° grado</h4>
+          <p>Resolución de ecuaciones lineales con una variable.</p>
+          <div class="lc-meta">
+            <span><i class="fa-regular fa-clock"></i> 25 min</span>
+            <span><i class="fa-brands fa-youtube"></i> 1 video</span>
+            <span><i class="fa-solid fa-pen-to-square"></i> 20 ejercicios</span>
+          </div>
+        </div>
+
+        <div class="lesson-card">
+          <div class="lc-top">
+            <div class="lc-icon" style="background:#fce7f3"><i class="fa-solid fa-superscript" style="color:#db2777"></i></div>
+            <span class="lc-status pending">Pendiente</span>
+          </div>
+          <h4>Ecuaciones de 2.° grado</h4>
+          <p>Fórmula cuadrática, discriminante y raíces.</p>
+          <div class="lc-meta">
+            <span><i class="fa-regular fa-clock"></i> 45 min</span>
+            <span><i class="fa-brands fa-youtube"></i> 3 videos</span>
+            <span><i class="fa-solid fa-file-pdf"></i> Guía PDF</span>
+          </div>
+        </div>
+
+        <div class="lesson-card">
+          <div class="lc-top">
+            <div class="lc-icon" style="background:#d1fae5"><i class="fa-solid fa-layer-group" style="color:#059669"></i></div>
+            <span class="lc-status pending">Pendiente</span>
+          </div>
+          <h4>Sistemas de ecuaciones</h4>
+          <p>Métodos de sustitución, igualación y reducción.</p>
+          <div class="lc-meta">
+            <span><i class="fa-regular fa-clock"></i> 50 min</span>
+            <span><i class="fa-brands fa-youtube"></i> 2 videos</span>
+            <span><i class="fa-solid fa-pen-to-square"></i> 25 ejercicios</span>
+          </div>
+        </div>
+
+        <div class="lesson-card">
+          <div class="lc-top">
+            <div class="lc-icon" style="background:#fef9c3"><i class="fa-solid fa-not-equal" style="color:#ca8a04"></i></div>
+            <span class="lc-status pending">Pendiente</span>
+          </div>
+          <h4>Inecuaciones</h4>
+          <p>Resolución de desigualdades lineales y cuadráticas.</p>
+          <div class="lc-meta">
+            <span><i class="fa-regular fa-clock"></i> 30 min</span>
+            <span><i class="fa-brands fa-youtube"></i> 1 video</span>
+            <span><i class="fa-solid fa-file-pdf"></i> PDF</span>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const units = {
+      algebra: {
+        title: 'Álgebra',
+        lessons: ['Expresiones algebraicas','Factorización','Ecuaciones de 1.° grado','Ecuaciones de 2.° grado','Sistemas de ecuaciones','Inecuaciones']
+      },
+      funciones: {
+        title: 'Funciones',
+        lessons: ['Concepto de función','Funciones lineales','Funciones cuadráticas','Funciones exponenciales','Funciones logarítmicas','Composición de funciones']
+      },
+      geometria: {
+        title: 'Geometría Analítica',
+        lessons: ['Distancia entre puntos','Ecuación de la recta','La parábola','La elipse','La hipérbola','La circunferencia']
+      },
+      trigonometria: {
+        title: 'Trigonometría',
+        lessons: ['Ángulos y medidas','Razones trigonométricas','Identidades trigonométricas','Ley de senos','Ley de cosenos','Ecuaciones trigonométricas']
+      },
+      logaritmos: {
+        title: 'Logaritmos',
+        lessons: ['Definición y propiedades','Cambio de base','Ecuaciones logarítmicas','Ecuaciones exponenciales','Aplicaciones','Modelado matemático']
+      },
+      estadistica: {
+        title: 'Estadística',
+        lessons: ['Media, mediana, moda','Varianza y desviación estándar','Distribuciones de frecuencia','Probabilidad básica','Diagramas estadísticos','Regresión lineal']
+      }
+    };
+
+    function filterUnit(unit) {
+      document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+      event.target.closest('.sidebar-link').classList.add('active');
+      document.getElementById('contentTitle').textContent = units[unit].title;
+    }
+  </script>
+</body>
+</html>

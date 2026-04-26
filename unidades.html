@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Unidades de Estudio — πensa</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    /* ===== PAGE-SPECIFIC STYLES ===== */
+
+    /* PAGE HERO */
+    .page-hero {
+      background: var(--navy);
+      padding: 9rem 2rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .page-hero-blob {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(255,107,53,0.09), transparent 65%);
+      top: -100px; left: -80px;
+      border-radius: 50%;
+    }
+    .page-hero-blob2 {
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(59,130,246,0.07), transparent 65%);
+      bottom: -80px; right: 5%;
+      border-radius: 50%;
+    }
+    .page-hero-inner {
+      position: relative; z-index: 1;
+      max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 2rem; flex-wrap: wrap;
+    }
+    .phi-left { flex: 1; min-width: 280px; }
+    .phi-breadcrumb {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.78rem; color: rgba(255,255,255,0.35);
+      margin-bottom: 1rem;
+    }
+    .phi-breadcrumb a { color: rgba(255,255,255,0.45); transition: color 0.2s; }
+    .phi-breadcrumb a:hover { color: var(--orange); }
+    .phi-breadcrumb i { font-size: 0.6rem; }
+    .phi-left h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; color: var(--white);
+      letter-spacing: -0.025em; line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+    .phi-left h1 em { color: var(--orange); font-style: normal; font-family: 'DM Serif Display', serif; }
+    .phi-left p { color: rgba(255,255,255,0.5); font-size: 0.97rem; max-width: 440px; }
+    .phi-right {
+      display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+    }
+    .phi-stat {
+      text-align: center;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.5rem;
+    }
+    .phi-stat strong { display: block; font-size: 1.8rem; font-weight: 900; color: var(--white); }
+    .phi-stat span { font-size: 0.72rem; color: rgba(255,255,255,0.4); }
+
+    /* UNIT TABS NAV */
+    .units-tabs-wrap {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      position: sticky; top: 72px; z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+    .units-tabs {
+      max-width: 1280px; margin: 0 auto;
+      padding: 0 2rem;
+      display: flex; gap: 0; overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .units-tabs::-webkit-scrollbar { display: none; }
+    .unit-tab {
+      display: flex; align-items: center; gap: 0.55rem;
+      padding: 1.1rem 1.5rem;
+      font-size: 0.87rem; font-weight: 600;
+      color: var(--gray-600); white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      cursor: pointer; transition: var(--transition);
+      background: none; border-top: none; border-left: none; border-right: none;
+      font-family: 'Poppins', sans-serif;
+    }
+    .unit-tab .tab-dot {
+      width: 28px; height: 28px; border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; flex-shrink: 0;
+      transition: var(--transition);
+    }
+    .unit-tab:hover { color: var(--navy); }
+    .unit-tab.active { color: var(--navy); border-bottom-color: var(--orange); }
+    .unit-tab.active .tab-dot { transform: scale(1.1); }
+
+    /* TAB DOT COLORS */
+    .tab-dot-1 { background: rgba(102,126,234,0.15); color: #667eea; }
+    .tab-dot-2 { background: rgba(79,172,254,0.15); color: #4facfe; }
+    .tab-dot-3 { background: rgba(67,233,123,0.15); color: #43e97b; }
+    .tab-dot-4 { background: rgba(250,112,154,0.15); color: #fa709a; }
+
+    /* MAIN LAYOUT */
+    .units-main {
+      max-width: 1280px; margin: 0 auto;
+      padding: 0 2rem 5rem;
+    }
+
+    /* UNIT PANEL */
+    .unit-panel { display: none; padding-top: 3rem; }
+    .unit-panel.active { display: block; }
+
+    /* UNIT HEADER */
+    .unit-header {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .uh-left { display: flex; align-items: center; gap: 1.25rem; }
+    .uh-icon {
+      width: 60px; height: 60px; border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; color: white; flex-shrink: 0;
+    }
+    .uh-text h2 { font-size: 1.6rem; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
+    .uh-text .uh-meta {
+      display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.35rem;
+    }
+    .uh-badge {
+      font-size: 0.72rem; font-weight: 600;
+      padding: 0.22rem 0.7rem; border-radius: 100px;
+      display: flex; align-items: center; gap: 0.3rem;
+    }
+    .uh-right {
+      display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;
+    }
+
+    /* PDF DOWNLOAD BUTTON */
+    .btn-pdf {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: #fee2e2; color: #dc2626;
+      border: 1.5px solid rgba(220,38,38,0.2);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.83rem; font-weight: 700;
+      padding: 0.65rem 1.25rem; border-radius: var(--radius-sm);
+      cursor: pointer; transition: var(--transition);
+      text-decoration: none;
+    }
+    .btn-pdf:hover {
+      background: #dc2626; color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(220,38,38,0.3);
+    }
+    .btn-pdf i { font-size: 1rem; }
+
+    /* SUBTOPIC SECTION */
+    .subtopics { display: flex; flex-direction: column; gap: 2.5rem; }
+
+    .subtopic-block {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .subtopic-block:hover { box-shadow: var(--shadow-md); }
+
+    .sb-header {
+      display: flex; align-items: center;
+      justify-content: space-between; gap: 1rem;
+      padding: 1.4rem 1.75rem;
+      cursor: pointer; flex-wrap: wrap;
+      background: var(--white);
+      border-bottom: 1px solid transparent;
+      transition: var(--transition);
+    }
+    .sb-header.open { border-bottom-color: var(--gray-200); background: var(--off-white); }
+
+    .sb-title-row { display: flex; align-items: center; gap: 1rem; }
+    .sb-num {
+      width: 34px; height: 34px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.82rem; font-weight: 800;
+      flex-shrink: 0;
+    }
+    .sb-header h3 { font-size: 1rem; font-weight: 700; color: var(--navy); }
+    .sb-header p { font-size: 0.8rem; color: var(--gray-400); margin-top: 0.15rem; }
+
+    .sb-toggle {
+      width: 32px; height: 32px; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      background: var(--gray-100); border: none; cursor: pointer;
+      color: var(--gray-600); font-size: 0.85rem;
+      transition: var(--transition); flex-shrink: 0;
+    }
+    .sb-header.open .sb-toggle { background: var(--orange); color: white; transform: rotate(180deg); }
+
+    .sb-body {
+      display: none;
+      padding: 2rem 1.75rem;
+      gap: 1.75rem;
+    }
+    .sb-body.open { display: flex; flex-direction: column; }
+
+    /* VIDEO GRID inside subtopic */
+    .videos-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--gray-400);
+      margin-bottom: 0.85rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .videos-label::after {
+      content: ''; flex: 1; height: 1px; background: var(--gray-200);
+    }
+
+    .video-cards-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .video-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--gray-200);
+      cursor: pointer;
+      transition: var(--transition);
+      background: var(--white);
+    }
+    .video-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: rgba(255,107,53,0.25); }
+
+    .vc-thumb {
+      position: relative;
+      padding-bottom: 56.25%; background: var(--navy);
+      overflow: hidden;
+    }
+    .vc-thumb img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; transition: var(--transition);
+    }
+    .video-card:hover .vc-thumb img { transform: scale(1.04); }
+
+    .vc-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.35);
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--transition);
+    }
+    .video-card:hover .vc-overlay { background: rgba(0,0,0,0.18); }
+
+    .vc-play {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(255,255,255,0.95);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--navy); font-size: 0.95rem; padding-left: 2px;
+      transition: var(--transition);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+    .video-card:hover .vc-play { background: var(--orange); color: white; transform: scale(1.1); }
+
+    .vc-type {
+      position: absolute; top: 0.6rem; left: 0.6rem;
+      background: rgba(255,0,0,0.88); color: white;
+      font-size: 0.65rem; font-weight: 700;
+      padding: 0.2rem 0.55rem; border-radius: 100px;
+      display: flex; align-items: center; gap: 0.3rem;
+    }
+
+    .vc-body { padding: 0.85rem 1rem; }
+    .vc-body h4 { font-size: 0.85rem; font-weight: 700; color: var(--navy); line-height: 1.35; }
+    .vc-body p  { font-size: 0.74rem; color: var(--gray-400); margin-top: 0.2rem; }
+
+    /* PLAYLIST CARD */
+    .playlist-card {
+      display: flex; align-items: center; gap: 1rem;
+      background: var(--navy);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+      cursor: pointer; transition: var(--transition);
+      text-decoration: none;
+    }
+    .playlist-card:hover { background: var(--navy-light); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    .pc-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(255,0,0,0.8);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: white; flex-shrink: 0;
+    }
+    .pc-text { flex: 1; }
+    .pc-text strong { display: block; font-size: 0.87rem; color: white; font-weight: 700; }
+    .pc-text span { font-size: 0.74rem; color: rgba(255,255,255,0.45); }
+    .pc-arrow { color: rgba(255,255,255,0.3); font-size: 0.8rem; }
+    .playlist-card:hover .pc-arrow { color: var(--orange); }
+
+    /* EXERCISES SECTION */
+    .exercises-section {
+      background: var(--off-white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.5rem;
+    }
+    .exercises-section h4 {
+      font-size: 0.85rem; font-weight: 700; color: var(--navy);
+      margin-bottom: 0.85rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .exercises-section h4 i { color: var(--orange); }
+
+    .exercise-list { display: flex; flex-direction: column; gap: 0.45rem; }
+    .exercise-item {
+      display: flex; align-items: flex-start; gap: 0.65rem;
+      font-size: 0.83rem; color: var(--gray-600); line-height: 1.5;
+    }
+    .exercise-num {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--orange-glow); color: var(--orange);
+      font-size: 0.65rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+
+    /* MODAL */
+    .video-modal { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .video-modal.open { display: flex; }
+    .modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.87); backdrop-filter: blur(6px); animation: fadeIn 0.2s ease; }
+    .modal-content { position: relative; z-index: 1; width: 100%; max-width: 900px; animation: scaleIn 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+    .modal-title { color: rgba(255,255,255,0.8); font-size: 0.9rem; font-weight: 600; margin-bottom: 0.75rem; text-align: center; }
+    .modal-close { position: absolute; top: -2.5rem; right: 0; background: rgba(255,255,255,0.1); border: none; color: white; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+    .modal-close:hover { background: var(--orange); }
+    .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; border-radius: var(--radius-lg); overflow: hidden; background: #000; }
+    .video-wrapper iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    /* TOAST */
+    .toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--navy); color: var(--white); padding: 0.9rem 1.5rem; border-radius: var(--radius-md); font-size: 0.87rem; font-weight: 500; box-shadow: var(--shadow-xl); border-left: 3px solid var(--orange); opacity: 0; transform: translateY(20px); transition: var(--transition); z-index: 9998; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @keyframes fadeIn  { from{opacity:0} to{opacity:1} }
+    @keyframes scaleIn { from{opacity:0;transform:scale(.92)} to{opacity:1;transform:scale(1)} }
+    @keyframes fadeSlideUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity .55s ease,transform .55s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .uh-left { flex-direction: column; align-items: flex-start; }
+      .unit-header { flex-direction: column; }
+      .sb-header { padding: 1.1rem 1.25rem; }
+      .sb-body { padding: 1.25rem; }
+      .video-cards-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="logo-piensa.png" alt="πensa" class="nav-logo-img"/>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="unidades.html" class="nav-link" style="color:var(--orange)">Unidades</a></li>
+        <li><a href="index.html#recursos" class="nav-link">Recursos</a></li>
+        <li><a href="index.html#acerca" class="nav-link">Nosotros</a></li>
+        <li><a href="index.html" class="nav-link">Inicio</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn-login"><i class="fa-regular fa-user"></i> Mi cuenta</a>
+        <a href="login.html" class="btn-primary-nav">Empezar gratis</a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-blob"></div>
+    <div class="page-hero-blob2"></div>
+    <div class="page-hero-inner">
+      <div class="phi-left">
+        <div class="phi-breadcrumb">
+          <a href="index.html">Inicio</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span>Unidades de estudio</span>
+        </div>
+        <h1>4 Unidades de<br/><em>Matemática Aplicada</em></h1>
+        <p>Guías completas, videos explicativos y ejercicios resueltos para cada subtema. Todo organizado, todo en un solo lugar.</p>
+      </div>
+      <div class="phi-right">
+        <div class="phi-stat"><strong>4</strong><span>Unidades</span></div>
+        <div class="phi-stat"><strong>20+</strong><span>Videos</span></div>
+        <div class="phi-stat"><strong>4</strong><span>PDFs</span></div>
+        <div class="phi-stat"><strong>160+</strong><span>Ejercicios</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIT TABS -->
+  <div class="units-tabs-wrap">
+    <div class="units-tabs">
+      <button class="unit-tab active" data-unit="1" onclick="switchUnit(1)">
+        <span class="tab-dot tab-dot-1"><i class="fa-solid fa-infinity"></i></span>
+        Unidad 1 · Álgebra
+      </button>
+      <button class="unit-tab" data-unit="2" onclick="switchUnit(2)">
+        <span class="tab-dot tab-dot-2"><i class="fa-solid fa-chart-scatter"></i></span>
+        Unidad 2 · Plano Cartesiano
+      </button>
+      <button class="unit-tab" data-unit="3" onclick="switchUnit(3)">
+        <span class="tab-dot tab-dot-3"><i class="fa-solid fa-layer-group"></i></span>
+        Unidad 3 · Sistemas de Ecuaciones
+      </button>
+      <button class="unit-tab" data-unit="4" onclick="switchUnit(4)">
+        <span class="tab-dot tab-dot-4"><i class="fa-solid fa-circle-half-stroke"></i></span>
+        Unidad 4 · Identidades Trig.
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="units-main">
+
+    <!-- ============================================================ -->
+    <!-- UNIDAD 1: ÁLGEBRA -->
+    <!-- ============================================================ -->
+    <div class="unit-panel active" id="unit-1">
+
+      <div class="unit-header reveal">
+        <div class="uh-left">
+          <div class="uh-icon" style="background:linear-gradient(135deg,#667eea,#764ba2)">
+            <i class="fa-solid fa-infinity"></i>
+          </div>
+          <div class="uh-text">
+            <h2>Unidad 1 — Álgebra</h2>
+            <div class="uh-meta">
+              <span class="uh-badge" style="background:#ede9fe;color:#7c3aed"><i class="fa-solid fa-book-open"></i> 5 subtemas</span>
+              <span class="uh-badge" style="background:#fee2e2;color:#dc2626"><i class="fa-brands fa-youtube"></i> 6 videos</span>
+              <span class="uh-badge" style="background:#dcfce7;color:#16a34a"><i class="fa-solid fa-pen-to-square"></i> 40 ejercicios</span>
+              <span class="uh-badge" style="background:#fef3c7;color:#d97706"><i class="fa-solid fa-users"></i> Leonel · David · Janise</span>
+            </div>
+          </div>
+        </div>
+        <div class="uh-right">
+          <a href="algebra-unidad1.pdf" download class="btn-pdf">
+            <i class="fa-solid fa-file-pdf"></i> Descargar guía PDF
+          </a>
+        </div>
+      </div>
+
+      <div class="subtopics">
+
+        <!-- 1.1 Expresiones Algebraicas -->
+        <div class="subtopic-block reveal">
+          <div class="sb-header" onclick="toggleBlock(this)">
+            <div class="sb-title-row">
+              <div class="sb-num" style="background:#ede9fe;color:#7c3aed">1</div>
+              <div>
+                <h3>Expresiones Algebraicas</h3>
+                <p>Simplifica, evalúa y opera con polinomios y monomios</p>
+              </div>
+            </div>
+            <button class="sb-toggle"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div class="sb-body">
+            <div>
+              <div class="videos-label"><i class="fa-brands fa-youtube" style="color:red"></i> Videos explicativos</div>
+              <div class="video-cards-row">
+                <div class="video-card" onclick="openVideo('zNMB0sxAoeA','Expresiones Algebraicas — Parte 1')">
+                  <div class="vc-thumb">
+                    <img src="https://img.youtube.com/vi/zNMB0sxAoeA/hqdefault.jpg" alt="Expresiones algebraicas 1" onerror="this.style.display='none'"/>
+                    <div class="vc-overlay"><div class="vc-play"><i class="fa-solid fa-play"></i></div></div>
+                    <span class="vc-type"><i class="fa-brands fa-youtube"></i> Video</span>
+                  </div>
+                  <div class="vc-body">
+                    <h4>Expresiones Algebraicas — Parte 1</h4>
+                    <p>Conceptos fundamentales y operaciones básicas</p>
+                  </div>
+                </div>
+                <div class="video-card" onclick="openVideo('_NS3U2nwk0g','Expresiones Algebraicas — Parte 2')">
+                  <div class="vc-thumb">
+                    <img src="https://img.youtube.com/vi/_NS3U2nwk0g/hqdefault.jpg" alt="Expresiones algebraicas 2" onerror="this.style.display='none'"/>
+                    <div class="vc-overlay"><div class="vc-play"><i class="fa-solid fa-play"></i></div></div>
+                    <span class="vc-type"><i class="fa-brands fa-youtube"></i> Video</span>
+                  </div>
+                  <div class="vc-body">
+                    <h4>Expresiones Algebraicas — Parte 2</h4>
+                    <p>Ejercicios aplicados y simplificación</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercises-section">
+              <h4><i class="fa-solid fa-pen-to-square"></i> Ejercicios de práctica</h4>
+              <div class="exercise-list">
+                <div class="exercise-item"><span class="exercise-num">1</span> Simplifica: 5x² – 3x + 7 + 2x² + x – 4</div>
+                <div class="exercise-item"><span class="exercise-num">2</span> Evalúa 3a² – 2ab + b² cuando a = 2 y b = –1</div>
+                <div class="exercise-item"><span class="exercise-num">3</span> Suma: (4x³ – 2x² + x – 5) + (–x³ + 3x² – 4x + 2)</div>
+                <div class="exercise-item"><span class="exercise-num">4</span> Resta: (6x² – 4x + 3) – (2x² + x – 7)</div>
+                <div class="exercise-item"><span class="exercise-num">5</span> Multiplica: (3x – 2)(2x + 5)</div>
+                <div class="exercise-item"><span class="exercise-num">6</span> Expande: (x + 4)² – (x – 4)²</div>
+                <div class="exercise-item"><span class="exercise-num">7</span> Determina el grado del polinomio: 7x⁴ – 3x³ + 2x – 9</div>
+                <div class="exercise-item"><span class="exercise-num">8</span> Divide (x³ – 6x² + 11x – 6) ÷ (x – 1)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.2 Factorización -->
+        <div class="subtopic-block reveal">
+          <div class="sb-header" onclick="toggleBlock(this)">
+            <div class="sb-title-row">
+              <div class="sb-num" style="background:#ede9fe;color:#7c3aed">2</div>
+              <div>
+                <h3>Factorización</h3>
+                <p>Factor común, diferencia de cuadrados, trinomios y más</p>
+              </div>
+            </div>
+            <button class="sb-toggle"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div class="sb-body">
+            <div>
+              <div class="videos-label"><i class="fa-brands fa-youtube" style="color:red"></i> Lista de reproducción completa</div>
+              <a href="https://youtube.com/playlist?list=PLeySRPnY35dGY6GX7xO_lruvCIS6NkfR-" target="_blank" class="playlist-card">
+                <div class="pc-icon"><i class="fa-brands fa-youtube"></i></div>
+                <div class="pc-text">
+                  <strong>Factorización — Playlist completa</strong>
+                  <span>Todos los casos: factor común, cuadrado perfecto, diferencia de cuadrados, trinomios…</span>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square pc-arrow"></i>
+              </a>
+            </div>
+            <div class="exercises-section">
+              <h4><i class="fa-solid fa-pen-to-square"></i> Ejercicios de práctica</h4>
+              <div class="exercise-list">
+                <div class="exercise-item"><span class="exercise-num">1</span> x² – 9</div>
+                <div class="exercise-item"><span class="exercise-num">2</span> 4x² – 20x + 25</div>
+                <div class="exercise-item"><span class="exercise-num">3</span> x³ – 27</div>
+                <div class="exercise-item"><span class="exercise-num">4</span> 6x² + 11x – 10</div>
+                <div class="exercise-item"><span class="exercise-num">5</span> 2x³ – 8x</div>
+                <div class="exercise-item"><span class="exercise-num">6</span> x⁴ – 16</div>
+                <div class="exercise-item"><span class="exercise-num">7</span> 3x² – 12x + 12</div>
+                <div class="exercise-item"><span class="exercise-num">8</span> a²b – ab² + a²b²</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.3 Ecuaciones 1.° grado -->
+        <div class="subtopic-block reveal">
+          <div class="sb-header" onclick="toggleBlock(this)">
+            <div class="sb-title-row">
+              <div class="sb-num" style="background:#ede9fe;color:#7c3aed">3</div>
+              <div>
+                <h3>Ecuaciones de 1.° grado</h3>
+                <p>Resolución y verificación de ecuaciones lineales</p>
+              </div>
+            </div>
+            <button class="sb-toggle"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div class="sb-body">
+            <div>
+              <div class="videos-label"><i class="fa-brands fa-youtube" style="color:red"></i> Videos explicativos</div>
+              <div class="video-cards-row">
+                <div class="video-card" onclick="openVideo('IHblqjW8RY8','Ecuaciones de Primer Grado')">
+                  <div class="vc-thumb">
+                    <img src="https://img.youtube.com/vi/IHblqjW8RY8/hqdefault.jpg" alt="" onerror="this.style.display='none'"/>
+                    <div class="vc-overlay"><div class="vc-play"><i class="fa-solid fa-play"></i></div></div>
+                    <span class="vc-type"><i class="fa-brands fa-youtube"></i> Video</span>
+                  </div>
+                  <div class="vc-body">
+                    <h4>Ecuaciones de Primer Grado</h4>
+                    <p>Métodos de resolución y verificación de soluciones</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercises-section">
+              <h4><i class="fa-solid fa-pen-to-square"></i> Ejercicios de práctica</h4>
+              <div class="exercise-list">
+                <div class="exercise-item"><span class="exercise-num">1</span> 3x + 7 = 22</div>
+                <div class="exercise-item"><span class="exercise-num">2</span> 5(x – 3) = 2(x + 6)</div>
+                <div class="exercise-item"><span class="exercise-num">3</span> (2x – 1)/3 + (x + 2)/4 = 5</div>
+                <div class="exercise-item"><span class="exercise-num">4</span> 0.25x – 1.5 = 0.75x + 3</div>
+                <div class="exercise-item"><span class="exercise-num">5</span> 4(2x – 3) – 3(x + 1) = 2x – 5</div>
+                <div class="exercise-item"><span class="exercise-num">6</span> Un número aumentado en su tercio es igual a 48. ¿Cuál es?</div>
+                <div class="exercise-item"><span class="exercise-num">7</span> La suma de dos números consecutivos es 87.</div>
+                <div class="exercise-item"><span class="exercise-num">8</span> Si x + 3 = 2(x – 1), ¿cuánto vale x?</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.4 Ecuaciones 2.° grado -->
+        <div class="subtopic-block reveal">
+          <div class="sb-header" onclick="toggleBlock(this)">
+            <div class="sb-title-row">
+              <div class="sb-num" style="background:#ede9fe;color:#7c3aed">4</div>
+              <div>
+                <h3>Ecuaciones de 2.° grado</h3>
+                <p>Fórmula general, factorización y completar el cuadrado</p>
+              </div>
+            </div>
+            <button class="sb-toggle"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div class="sb-body">
+            <div>
+              <div class="videos-label"><i class="fa-brands fa-youtube" style="color:red"></i> Videos explicativos</div>
+              <div class="video-cards-row">
+                <div class="video-card" onclick="openVideo('ZC67c5ar9mA','Ecuaciones 2.° grado — Por fórmula general')">
+                  <div class="vc-thumb">
+                    <img src="https://img.youtube.com/vi/ZC67c5ar9mA/hqdefault.jpg" alt="" onerror="this.style.display='none'"/>
+                    <div class="vc-overlay"><div class="vc-play"><i class="fa-solid fa-play"></i></div></div>
+                    <span class="vc-type"><i class="fa-brands fa-youtube"></i> Video</span>
+                  </div>
+                  <div class="vc-body">
+                    <h4>Por fórmula general</h4>
+                    <p>Discriminante y aplicación de la fórmula cuadrática</p>
+                  </div>
+                </div>
+                <div class="video-card" onclick="openVideo('oXm9s1iFSpw','Ecuaciones 2.° grado — Por factorización')">
+                  <div class="vc-thumb">
+                    <img src="https://img.youtube.com/vi/oXm9s1iFSpw/hqdefault.jpg" alt="" onerror="this.style.display='none'"/>
+                    <div class="vc-overlay"><div class="vc-play"><i class="fa-solid fa-play"></i></div></div>
+                    <span class="vc-type"><i class="fa-brands fa-youtube"></i> Video</span>
+                  </div>
+                  <div class="vc-body">
+                    <h4>Por factorización</h4>
+                    <p>Método alternativo usando factorización directa</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercises-section">
+              <h4><i class="fa-solid fa-pen-to-square"></i> Ejercicios de práctica</h4>
+              <div class="exercise-list">
+                <div class="exercise-item"><span class="exercise-num">1</span> x² – 5x + 6 = 0</div>
+                <div class="exercise-item"><span class="exercise-num">2</span> 2x² + 3x – 2 = 0</div>
+                <div class="exercise-item"><span class="exercise-num">3</span> x² – 4x + 4 = 0</div>
+                <div class="exercise-item"><span class="exercise-num">4</span> 3x² – 12 = 0</div>
+                <div class="exercise-item"><span class="exercise-num">5</span> x² + x + 1 = 0 (analiza el discriminante)</div>
+                <div class="exercise-item"><span class="exercise-num">6</span> Completa el cuadrado: x² – 6x + 5 = 0</div>
+                <div class="exercise-item"><span class="exercise-num">7</span> Rectángulo: largo = (x+3), ancho = (x–1), área = 18. Halla x.</div>
+                <div class="exercise-item"><span class="exercise-num">8</span> La suma de cuadrados de dos enteros consecutivos es 61.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.5 Inecuaciones -->
+        <div class="subtopic-block reveal">
+          <div class="sb-header" onclick="toggleBlock(this)">
+            <div class="sb-title-row">
+              <div class="sb-num" style="background:#ede9fe;color:#7c3aed">5</div>
+              <div>
+                <h3>Inecuaciones</h3>
+                <p>Resolución y expresión en notación de intervalo y recta numérica</p>
+              </div>
+            </div>
+            <button class="sb-toggle"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div class="sb-body">
+            <div>
+              <div class="videos-label"><i class="fa-brands fa-youtube" style="color:red"></i> Videos explicativos</div>
+              <div class="video-cards-row">
+                <div class="video-card" onclick="openVideo('y9vDsarVxtg','Inecuaciones — Resolución completa')">
+                  <div class="vc-thumb">
+                    <img src="https://img.youtube.com/vi/y9vDsarVxtg/hqdefault.jpg" alt="" onerror="this.style.display='none'"/>
+                    <div class="vc-overlay"><div class="vc-play"><i class="fa-solid fa-play"></i></div></div>
+                    <span class="vc-type"><i class="fa-brands fa-youtube"></i> Video</span>
+                  </div>
+                  <div class="vc-body">
+                    <h4>Inecuaciones — Resolución completa</h4>
+                    <p>Lineales, cuadráticas, con valor absoluto e intervalos</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercises-section">
+              <h4><i class="fa-solid fa-pen-to-square"></i> Ejercicios de práctica</h4>
+              <div class="exercise-list">
+                <div class="exercise-item"><span class="exercise-num">1</span> 3x – 4 > 8</div>
+                <div class="exercise-item"><span class="exercise-num">2</span> –2x + 5 ≤ 1</div>
+                <div class="exercise-item"><span class="exercise-num">3</span> 2(x + 3) > 5x – 9</div>
+                <div class="exercise-item"><span class="exercise-num">4</span> –3 &lt; 2x + 1 ≤ 7</div>
+                <div class="exercise-item"><span class="exercise-num">5</span> |x – 2| &lt; 5</div>
+                <div class="exercise-item"><span class="exercise-num">6</span> |2x + 1| ≥ 3</div>
+                <div class="exercise-item"><span class="exercise-num">7</span> x² – x – 6 &lt; 0</div>
+                <div class="exercise-item"><span class="exercise-num">8</span> Expresa en intervalo: (x – 1)/(x + 2) > 0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /unit-1 -->
+
+
+    <!-- ============================================================ -->
+    <!-- UNIDAD 2: PLANO CARTESIANO Y VECTORES -->
+    <!-- ============================================================ -->
+    <div class="unit-panel" id="unit-2">
+
+      <div class="unit-header reveal">
+        <div class="uh-left">
+          <div class="uh-icon" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">
+            <i class="fa-solid fa-chart-scatter"></i>
+          </div>
+          <div class="uh-text">
+            <h2>Unidad 2 — Plano Cartesiano y Vectores</h2>
+            <div class="uh-meta">
+              <span class="uh-badge" style="background:#dbeafe;color:#2563eb"><i class="fa-solid fa-book-open"></i> 6 subtemas</span>
+              <span class="uh-badge" style="background:#fee2e2;color:#dc2626"><i class="fa-brands fa-youtube"></i> 6 videos</span>
+              <span class="uh-badge" style="background:#dcfce7;color:#16a34a"><i class="fa-solid fa-pen-to-square"></i> 48 ejercicios</span>
+              <span class="uh-badge" style="background:#fef3c7;color:#d97706"><i class="fa-solid fa-users"></i> Leonel · David · Janise</span>
+            </div>
+          </div>
+        </div>
+        <div class="uh-right">
+          <a href="plano-cartesiano-vectores-unidad2.pdf" download class="btn-pdf">
+            <i class="fa-solid fa-file-pdf"></i> Descargar guía PDF
+          </a>
+        </div>
+      </div>
+
+      <div class="subtopics">
+
+        <!-- 2.1 Plano cartesiano -->
+        <div class="subtopic-block reveal">
+          <div class="sb-header" onclick="toggleBlock(this)">
+            <div class="sb-title-row">
+              <div class="sb-num" style="background:#dbeafe;color:#2563eb">1</div>
+              <div><h3>Plano Cartesiano — Concepto y cuadrantes</h3><p>Ejes, cuadrantes, origen y ubicación de puntos</p></div>
+            </div>
+            <button class="sb-toggle"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div class="sb-body">
+            <div>
+              <div class="videos-label"><i class="fa-brands fa-youtube" style="color:red"></i> Video explicativo</div>
+              <div class="video-cards-row">
+                <div class="video-card" onclick="openVideo('WsyxUiz4VGw','Plano Cartesiano — Concepto y cuadrantes')">
+                  <div class="vc-thumb">
+                    <img src="https://img.youtube.com/vi/WsyxUiz4VGw/hqdefault.jpg" alt="" onerror="this.style.display='none'"/>
+                    <div class="vc-overlay"><div class="vc-play"><i class="fa-solid fa-play"></i></div></div>
+                    <span class="vc-type"><i class="fa-brands fa-youtube"></i> Video</span>
+                  </div>
+                  <div class="vc-body"><h4>Plano Cartesiano — Concepto y cuadrantes</h4><p>Identificación de ejes, cuadrantes y graficación de puntos</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="exercises-section">
+              <h4><i class="fa-solid fa-pen-to-square"></i> Ejercicios de práctica</h4>
+              <div class="exercise-list">
+                <div class="exercise-item"><span class="exercise-num">1</span> ¿En qué cuadrante se encuentra el punto (–3, 7)?</div>
+                <div class="exercise-item"><span class="exercise-num">2</span> ¿En qué cuadrante se encuentra el punto (5, –2)?</div>
+                <div class="exercise-item"><span class="exercise-num">3</span> Escribe dos puntos que estén en el cuadrante III.</div>
+                <div class="exercise-item"><span class="exercise-num">4</span> ¿En qué eje se ubica el punto (0, –4)?</div>
+                <div class="exercise-item"><span class="exercise-num">5</span> Grafica en el plano: A(2,3), B(–4,1), C(3,–5), D(–2,–3), E(0,2).</div>
+                <div class="exercise-item"><span class="exercise-num">6</span> ¿Cuál es la diferencia entre un punto sobre el eje x y uno sobre el eje y?</div>
+                <div class="exercise-item"><span class="exercise-num">7</span> ¿El punto (–7, 0) pertenece al eje x, al eje y, o es el origen?</div>
+                <div class="exercise-item"><span class="exercise-num">8</span> Un punto tiene abscisa negativa y ordenada positiva. ¿En qué cuadrante está?</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.2 Coordenadas rectangulares -->
+        <div class="subtopic-block reveal">
+          <div class="sb-header" onclick="toggleBlock(this)">
+            <div class="sb-title-row">
+              <div class="sb-num" style="background:#dbeafe;color:#2563eb">2</div>
+              <div><h3>Coordenadas Rectangulares</h3><p>Distancias, puntos medios y colinealidad</p></div>
+            </div>
+            <button class="sb-toggle"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div class="sb-body">
+            <div>
+              <div class="videos-label"><i class="fa-brands fa-youtube" style="color:red"></i> Video explicativo</div>
+              <div class="video-cards-row">
+                <div class="video-card" onclick="openVideo('2P46FprOypc','Coordenadas Rectangulares')">
+                  <div class="vc-thumb">
+                    <img src="https://img.youtube.com/vi/2P46FprOypc/hqdefault.jpg" alt="" onerror="this.style.display='none'"/>
+                    <div class="vc-overlay"><div class="vc-play"><i class="fa-solid fa-play"></i></div></div>
+                    <span class="vc-type"><i class="fa-brands fa-youtube"></i> Video</span>
+                  </div>
+                  <div class="vc-body"><h4>Coordenadas Rectangulares</h4><p>Distancia entre puntos, punto medio y colinealidad</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="exercises-section">
+              <h4><i class="fa-solid fa-pen-to-square"></i> Ejercicios de práctica</h4>
+              <div class="exercise-list">
+                <div class="exercise-item"><span class="exercise-num">1</span> Calcula la distancia entre A(1, 2) y B(4, 6).</div>
+                <div class="exercise-item"><span class="exercise-num">2</span> Halla el punto medio de P(–2, 5) y Q(4, –1).</div>
+                <div class="exercise-item"><span class="exercise-num">3</span> Verifica si A(1,1), B(4,5), C(7,9) son colineales.</div>
+                <div class="exercise-item"><span class="exercise-num">4</span> ¿Cuál es la distancia de P(3, –4) al origen?</div>
+                <div class="exercise-item"><span class="exercise-num">5</span> M=(2,–3) es punto medio de AB; A=(–1,1). Halla B.</div>
+                <div class="exercise-item"><span class="exercise-num">6</span> Punto a 5 u del origen con ángulo de 37° con el eje x.</div>
+                <div class="exercise-item"><span class="exercise-num">7</span> Calcula el perímetro del triángulo A(0,0), B(4,0), C(0,3).</div>
+                <div class="exercise-item"><span class="exercise-num">8</span> Encuentra el punto equidistante de A(1,2), B(5,2) y C(3,6).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.3 Coordenadas polares -->
+        <div class="subtopic-block reveal">
+          <div class="sb-header" onclick="toggleBlock(this)">
+            <div class="sb-title-row">
+              <div class="sb-num" style="background:#dbeafe;color:#2563eb">3</div>
+              <div><h3>Coordenadas Polares</h3><p>Conversión entre sistemas polar y rectangular</p></div>
+            </div>
+            <button class="sb-toggle"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div class="sb-body">
+            <div>
+              <div class="videos-label"><i class="fa-brands fa-youtube" style="color:red"></i> Video explicativo</div>
+              <div class="video-cards-row">
+                <div class="video-card" onclick="openVideo('TfdUFNrpKWg','Coordenadas Polares')">
+                  <div class="vc-thumb">
+                    <img src="https://img.youtube.com/vi/TfdUFNrpKWg/hqdefault.jpg" alt="" onerror="this.style.display='none'"/>
+                    <div class="vc-overlay"><div class="vc-play"><i class="fa-solid fa-play"></i></div></div>
+                    <span class="vc-type"><i class="fa-brands fa-youtube"></i> Video</span>
+                  </div>
+                  <div class="vc-body"><h4>Coordenadas Polares</h4><p>Conversión polar ↔ rectangular con ejemplos</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="exercises-section">
+              <h4><i class="fa-solid fa-pen-to-square"></i> Ejercicios de práctica</h4>
+              <div class="exercise-list">
+                <div class="exercise-item"><span class="exercise-num">1</span> Convierte a rectangulares: P(5, 53°)</div>
+                <div class="exercise-item"><span class="exercise-num">2</span> Convierte a rectangulares: Q(8, 150°)</div>
+                <div class="exercise-item"><span class="exercise-num">3</span> Convierte a polares: A(3, 4)</div>
+                <div class="exercise-item"><span class="exercise-num">4</span> Convierte a polares: B(–5, 5)</div>
+                <div class="exercise-item"><span class="exercise-num">5</span> Convierte a polares: C(–3, –3√3) y expresa el ángulo en grados.</div>
+                <div class="exercise-item"><span class="exercise-num">6</span> Grafica (6, 240°) e indica su cuadrante.</div>
+                <div class="exercise-item"><span class="exercise-num">7</span> Expresa en coordenadas polares el punto (0, –7).</div>
+                <div class="exercise-item"><span class="exercise-num">8</span> Distancia al origen del punto polar (10, 315°).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.4 Coordenadas geográficas -->
+        <div class="subtopic-block reveal">
+          <div class="sb-header" onclick="toggleBlock(this)">
+            <div class="sb-title-row">
+              <div class="sb-num" style="background:#dbeafe;color:#2563eb">4</div>
+              <div><h3>Coordenadas Geográficas</h3><p>Latitud, longitud y conversión de unidades angulares</p></div>
+            </div>
+            <button class="sb-toggle"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div class="sb-body">
+            <div>
+              <div class="videos-label"><i class="fa-brands fa-youtube" style="color:red"></i> Video explicativo</div>
+              <div class="video-cards-row">
+                <div class="video-card" onclick="openVideo('eJyqrR6eBTE','Coordenadas Geográficas')">
+                  <div class="vc-thumb">
+                    <img src="https://img.youtube.com/vi/eJyqrR6eBTE/hqdefault.jpg" alt="" onerror="this.style.display='none'"/>
+                    <div class="vc-overlay"><div class="vc-play"><i class="fa-solid fa-play"></i></div></div>
+                    <span class="vc-type"><i class="fa-brands fa-youtube"></i> Video</span>
+                  </div>
+                  <div class="vc-body"><h4>Coordenadas Geográficas</h4><p>Latitud, longitud, hemisferios y conversiones</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="exercises-section">
+              <h4><i class="fa-solid fa-pen-to-square"></i> Ejercicios de práctica</h4>
+              <div class="exercise-list">
+                <div class="exercise-item"><span class="exercise-num">1</span> ¿Qué representan la latitud y la longitud?</div>
+                <div class="exercise-item"><span class="exercise-num">2</span> ¿A qué hemisferio pertenece latitud 15°S, longitud 78°W?</div>
+                <div class="exercise-item"><span class="exercise-num">3</span> Quito: 0°13'S, 78°30'W. ¿En qué continente está?</div>
+                <div class="exercise-item"><span class="exercise-num">4</span> Diferencia entre coordenadas geográficas y rectangulares.</div>
+                <div class="exercise-item"><span class="exercise-num">5</span> Barco en 30°N, 45°E. ¿Norte o sur del ecuador? ¿Este u oeste de Greenwich?</div>
+                <div class="exercise-item"><span class="exercise-num">6</span> Convierte 15°30'45'' a grados decimales.</div>
+                <div class="exercise-item"><span class="exercise-num">7</span> Convierte 23.456° a grados, minutos y segundos.</div>
+                <div class="exercise-item"><span class="exercise-num">8</span> ¿Cuántos kilómetros equivale aproximadamente 1° de latitud?</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.5 Vector unitario -->
+        <div class="subtopic-block reveal">
+          <div class="sb-header" onclick="toggleBlock(this)">
+            <div class="sb-title-row">
+              <div class="sb-num" style="background:#dbeafe;color:#2563eb">5</div>
+              <div><h3>Vector Unitario</h3><p>Magnitudes, normalización y vectores unitarios</p></div>
+            </div>
+            <button class="sb-toggle"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div class="sb-body">
+            <div>
+              <div class="videos-label"><i class="fa-brands fa-youtube" style="color:red"></i> Video explicativo</div>
+              <div class="video-cards-row">
+                <div class="video-card" onclick="openVideo('yXbgLXddPKI','Vector Unitario')">
+                  <div class="vc-thumb">
+                    <img src="https://img.youtube.com/vi/yXbgLXddPKI/hqdefault.jpg" alt="" onerror="this.style.display='none'"/>
+                    <div class="vc-overlay"><div class="vc-play"><i class="fa-solid fa-play"></i></div></div>
+                    <span class="vc-type"><i class="fa-brands fa-youtube"></i> Video</span>
+                  </div>
+                  <div class="vc-body"><h4>Vector Unitario</h4><p>Magnitud, normalización y verificación</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="exercises-section">
+              <h4><i class="fa-solid fa-pen-to-square"></i> Ejercicios de práctica</h4>
+              <div class="exercise-list">
+                <div class="exercise-item"><span class="exercise-num">1</span> Halla el vector unitario de v = (3, 4).</div>
+                <div class="exercise-item"><span class="exercise-num">2</span> Halla el vector unitario de u = (–5, 12).</div>
+                <div class="exercise-item"><span class="exercise-num">3</span> Verifica que û = (0.6, 0.8) es unitario.</div>
+                <div class="exercise-item"><span class="exercise-num">4</span> Dado v = (2, –2, 1), calcula |v| y el vector unitario.</div>
+                <div class="exercise-item"><span class="exercise-num">5</span> Vector unitario en la dirección de w = (–1, 0).</div>
+                <div class="exercise-item"><span class="exercise-num">6</span> Vector a 60° con eje x, magnitud 10. Exprésalo en componentes y halla su unitario.</div>
+                <div class="exercise-item"><span class="exercise-num">7</span> Si û = (a, b) es unitario, ¿qué condición deben cumplir a y b?</div>
+                <div class="exercise-item"><span class="exercise-num">8</span> Normaliza v = (6, –8, 0) y verifica su magnitud.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.6 Producto punto -->
+        <div class="subtopic-block reveal">
+          <div class="sb-header" onclick="toggleBlock(this)">
+            <div class="sb-title-row">
+              <div class="sb-num" style="background:#dbeafe;color:#2563eb">6</div>
+              <div><h3>Producto Punto</h3><p>Cálculo, ortogonalidad y ángulo entre vectores</p></div>
+            </div>
+            <button class="sb-toggle"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div class="sb-body">
+            <div>
+              <div class="videos-label"><i class="fa-brands fa-youtube" style="color:red"></i> Video explicativo</div>
+              <div class="video-cards-row">
+                <div class="video-card" onclick="openVideo('YHwUHbIHl4Y','Producto Punto')">
+                  <div class="vc-thumb">
+                    <img src="https://img.youtube.com/vi/YHwUHbIHl4Y/hqdefault.jpg" alt="" onerror="this.style.display='none'"/>
+                    <div class="vc-overlay"><div class="vc-play"><i class="fa-solid fa-play"></i></div></div>
+                    <span class="vc-type"><i class="fa-brands fa-youtube"></i> Video</span>
+                  </div>
+                  <div class="vc-body"><h4>Producto Punto</h4><p>Cálculo y ángulo entre vectores paso a paso</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="exercises-section">
+              <h4><i class="fa-solid fa-pen-to-square"></i> Ejercicios de práctica</h4>
+              <div class="exercise-list">
+                <div class="exercise-item"><span class="exercise-num">1</span> Calcula a·b si a = (2, –3) y b = (4, 5).</div>
+                <div class="exercise-item"><span class="exercise-num">2</span> ¿Son ortogonales u = (3, 4) y v = (–8, 6)?</div>
+                <div class="exercise-item"><span class="exercise-num">3</span> Halla el ángulo entre p = (1, 0) y q = (1, 1).</div>
+                <div class="exercise-item"><span class="exercise-num">4</span> Si a·b = 0 y ambos son no nulos, ¿qué relación existe?</div>
+                <div class="exercise-item"><span class="exercise-num">5</span> Dado a = (2, 1, –3) y b = (0, 4, 2), calcula a·b.</div>
+                <div class="exercise-item"><span class="exercise-num">6</span> Halla el ángulo entre r = (2, 2) y s = (0, 5).</div>
+                <div class="exercise-item"><span class="exercise-num">7</span> ¿Cuánto vale el producto punto de un vector consigo mismo?</div>
+                <div class="exercise-item"><span class="exercise-num">8</span> Usa el producto punto para determinar si A(1,0), B(4,0), C(4,3) forman un triángulo rectángulo.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /unit-2 -->
+
+
+    <!-- ============================================================ -->
+    <!-- UNIDAD 3: SISTEMAS DE ECUACIONES -->
+    <!-- ============================================================ -->
+    <div class="unit-panel" id="unit-3">
+
+      <div class="unit-header reveal">
+        <div class="uh-left">
+          <div class="uh-icon" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <div class="uh-text">
+            <h2>Unidad 3 — Sistemas de Ecuaciones</h2>
+            <div class="uh-meta">
+              <span class="uh-badge" style="background:#d1fae5;color:#059669"><i class="fa-solid fa-book-open"></i> 5 subtemas</span>
+              <span class="uh-badge" style="background:#fee2e2;color:#dc2626"><i class="fa-brands fa-youtube"></i> 2 playlists</span>
+              <span class="uh-badge" style="background:#dcfce7;color:#16a34a"><i class="fa-solid fa-pen-to-square"></i> 40 ejercicios</span>
+              <span class="uh-badge" style="background:#fef3c7;color:#d97706"><i class="fa-solid fa-users"></i> Leonel · David · Janise</span>
+            </div>
+          </div>
+        </div>
+        <div class="uh-right">
+          <a href="sistemas-ecuaciones-unidad3.pdf" download class="btn-pdf">
+            <i class="fa-solid fa-file-pdf"></i> Descargar guía PDF
+          </a>
+        </div>
+      </div>
+
+      <div class="subtopics">
+
+        <!-- 3 — Playlists principales -->
+        <div class="subtopic-block reveal">
+          <div class="sb-header open" onclick="toggleBlock(this)">
+            <div class="sb-title-row">
+              <div class="sb-num" style="background:#d1fae5;color:#059669">▶</div>
+              <div><h3>Videos de la Unidad</h3><p>Playlists completas organizadas por nivel</p></div>
+            </div>
+            <button class="sb-toggle" style="background:var(--orange);color:white;transform:rotate(180deg)"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div class="sb-body open">
+            <div>
+              <div class="videos-label"><i class="fa-brands fa-youtube" style="color:red"></i> Playlists de YouTube</div>
+              <div style="display:flex;flex-direction:column;gap:0.75rem;">
+                <a href="https://www.youtube.com/watch?v=oQQfG1zIPMc&list=PLeySRPnY35dErygDdRDp1912SPALoaBmZ" target="_blank" class="playlist-card">
+                  <div class="pc-icon"><i class="fa-brands fa-youtube"></i></div>
+                  <div class="pc-text">
+                    <strong>Sistemas de Ecuaciones 2×2</strong>
+                    <span>Sustitución, igualación, reducción y clasificación de sistemas</span>
+                  </div>
+                  <i class="fa-solid fa-arrow-up-right-from-square pc-arrow"></i>
+                </a>
+                <a href="https://www.youtube.com/watch?v=5bZ1j6wom-0&list=PLeySRPnY35dGyuZPOjrL_Rhm2k5y-FB5T" target="_blank" class="playlist-card">
+                  <div class="pc-icon"><i class="fa-brands fa-youtube"></i></div>
+                  <div class="pc-text">
+                    <strong>Sistemas de Ecuaciones 3×3</strong>
+                    <span>Eliminación gaussiana, sistemas con tres incógnitas y aplicaciones</span>
+                  </div>
+                  <i class="fa-solid fa-arrow-up-right-from-square pc-arrow"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.1 Sistemas 2x2 -->
+        <div class="subtopic-block reveal">
+          <div class="sb-header" onclick="toggleBlock(this)">
+            <div class="sb-title-row">
+              <div class="sb-num" style="background:#d1fae5;color:#059669">1</div>
+              <div><h3>Sistemas de Ecuaciones 2×2</h3><p>Clasificación: consistente, inconsistente y dependiente</p></div>
+            </div>
+            <button class="sb-toggle"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div class="sb-body">
+            <div class="exercises-section">
+              <h4><i class="fa-solid fa-pen-to-square"></i> Ejercicios de práctica</h4>
+              <div class="exercise-list">
+                <div class="exercise-item"><span class="exercise-num">1</span> Clasifica: 2x + y = 5 ; 4x + 2y = 10</div>
+                <div class="exercise-item"><span class="exercise-num">2</span> Clasifica: x – 3y = 4 ; x – 3y = 7</div>
+                <div class="exercise-item"><span class="exercise-num">3</span> Clasifica: 3x + y = 9 ; x – y = 1</div>
+                <div class="exercise-item"><span class="exercise-num">4</span> Determina gráficamente si 2x – y = 3 y x + 2y = 9 tienen solución.</div>
+                <div class="exercise-item"><span class="exercise-num">5</span> ¿Cuántas soluciones tiene un sistema donde las rectas son paralelas no coincidentes?</div>
+                <div class="exercise-item"><span class="exercise-num">6</span> Comprueba que (2, 1) es solución de: x + y = 3 ; 2x – y = 3.</div>
+                <div class="exercise-item"><span class="exercise-num">7</span> Escribe un sistema 2×2 con solución única (3, –1).</div>
+                <div class="exercise-item"><span class="exercise-num">8</span> ¿Puede un sistema 2×2 tener exactamente dos soluciones? Justifica.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.2 Sustitución -->
+        <div class="subtopic-block reveal">
+          <div class="sb-header" onclick="toggleBlock(this)">
+            <div class="sb-title-row">
+              <div class="sb-num" style="background:#d1fae5;color:#059669">2</div>
+              <div><h3>Método de Sustitución</h3><p>Despeja, sustituye y verifica la solución</p></div>
+            </div>
+            <button class="sb-toggle"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div class="sb-body">
+            <div class="exercises-section">
+              <h4><i class="fa-solid fa-pen-to-square"></i> Ejercicios de práctica</h4>
+              <div class="exercise-list">
+                <div class="exercise-item"><span class="exercise-num">1</span> x + y = 10 ; x – y = 4</div>
+                <div class="exercise-item"><span class="exercise-num">2</span> 2x + 3y = 12 ; x = y + 1</div>
+                <div class="exercise-item"><span class="exercise-num">3</span> y = 3x – 5 ; 2x + y = 10</div>
+                <div class="exercise-item"><span class="exercise-num">4</span> 4x – y = 7 ; 2x + 3y = 1</div>
+                <div class="exercise-item"><span class="exercise-num">5</span> x/2 + y = 4 ; x – y = 2</div>
+                <div class="exercise-item"><span class="exercise-num">6</span> 3x + 2y = 16 ; x – y = –1</div>
+                <div class="exercise-item"><span class="exercise-num">7</span> Un número es el doble de otro. Su suma es 39.</div>
+                <div class="exercise-item"><span class="exercise-num">8</span> Dos ángulos suplementarios difieren en 30°. Usa sustitución para hallarlos.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.3 Igualación -->
+        <div class="subtopic-block reveal">
+          <div class="sb-header" onclick="toggleBlock(this)">
+            <div class="sb-title-row">
+              <div class="sb-num" style="background:#d1fae5;color:#059669">3</div>
+              <div><h3>Método de Igualación</h3><p>Iguala expresiones de la misma variable</p></div>
+            </div>
+            <button class="sb-toggle"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div class="sb-body">
+            <div class="exercises-section">
+              <h4><i class="fa-solid fa-pen-to-square"></i> Ejercicios de práctica</h4>
+              <div class="exercise-list">
+                <div class="exercise-item"><span class="exercise-num">1</span> 3x + y = 11 ; x + 3y = 9</div>
+                <div class="exercise-item"><span class="exercise-num">2</span> 2x – y = 3 ; x + 2y = 9</div>
+                <div class="exercise-item"><span class="exercise-num">3</span> 4x + 3y = 24 ; 2x – y = 4</div>
+                <div class="exercise-item"><span class="exercise-num">4</span> 5x – 2y = 10 ; 3x + 2y = 14</div>
+                <div class="exercise-item"><span class="exercise-num">5</span> x + y = 7 ; 2x – 3y = –6</div>
+                <div class="exercise-item"><span class="exercise-num">6</span> y = 2x + 1 ; y = –x + 7</div>
+                <div class="exercise-item"><span class="exercise-num">7</span> Ana y Luis: suma de edades = 30; Ana tiene el doble que Luis.</div>
+                <div class="exercise-item"><span class="exercise-num">8</span> 2x + 5y = 20 ; x + y = 5</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.4 Reducción -->
+        <div class="subtopic-block reveal">
+          <div class="sb-header" onclick="toggleBlock(this)">
+            <div class="sb-title-row">
+              <div class="sb-num" style="background:#d1fae5;color:#059669">4</div>
+              <div><h3>Método de Reducción (Eliminación)</h3><p>Elimina una variable sumando o restando ecuaciones</p></div>
+            </div>
+            <button class="sb-toggle"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div class="sb-body">
+            <div class="exercises-section">
+              <h4><i class="fa-solid fa-pen-to-square"></i> Ejercicios de práctica</h4>
+              <div class="exercise-list">
+                <div class="exercise-item"><span class="exercise-num">1</span> 3x + 2y = 12 ; 3x – y = 6</div>
+                <div class="exercise-item"><span class="exercise-num">2</span> 2x + 5y = 1 ; 2x – 3y = 9</div>
+                <div class="exercise-item"><span class="exercise-num">3</span> 4x – 3y = 5 ; 2x + 3y = 7</div>
+                <div class="exercise-item"><span class="exercise-num">4</span> 5x + 4y = 22 ; 3x – 2y = 2</div>
+                <div class="exercise-item"><span class="exercise-num">5</span> 7x – 2y = 11 ; 3x + 4y = –1</div>
+                <div class="exercise-item"><span class="exercise-num">6</span> x + y = 6 ; x – y = 2</div>
+                <div class="exercise-item"><span class="exercise-num">7</span> 3x + 5y = 25 ; 6x + 2y = 14</div>
+                <div class="exercise-item"><span class="exercise-num">8</span> Boleto adulto $5, niño $3. Se vendieron 200 boletos por $780. ¿Cuántos de cada tipo?</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.5 Sistemas 3x3 -->
+        <div class="subtopic-block reveal">
+          <div class="sb-header" onclick="toggleBlock(this)">
+            <div class="sb-title-row">
+              <div class="sb-num" style="background:#d1fae5;color:#059669">5</div>
+              <div><h3>Sistemas de Ecuaciones 3×3</h3><p>Eliminación gaussiana y sustitución progresiva</p></div>
+            </div>
+            <button class="sb-toggle"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div class="sb-body">
+            <div class="exercises-section">
+              <h4><i class="fa-solid fa-pen-to-square"></i> Ejercicios de práctica</h4>
+              <div class="exercise-list">
+                <div class="exercise-item"><span class="exercise-num">1</span> x + y + z = 6 ; 2x – y + z = 3 ; x + 2y – z = 2</div>
+                <div class="exercise-item"><span class="exercise-num">2</span> 2x + y – z = 7 ; x – y + 2z = –2 ; 3x + 2y + z = 11</div>
+                <div class="exercise-item"><span class="exercise-num">3</span> x + 2y + 3z = 14 ; 2x – y + z = 0 ; 3x + y – 2z = –1</div>
+                <div class="exercise-item"><span class="exercise-num">4</span> 3x – y + 2z = 10 ; x + 2y – z = 5 ; 2x + y + 3z = 20</div>
+                <div class="exercise-item"><span class="exercise-num">5</span> x + y = 5 ; y + z = 7 ; x + z = 6</div>
+                <div class="exercise-item"><span class="exercise-num">6</span> 2x + 3y – z = 1 ; x – y + 2z = 8 ; 4x + y + z = 10</div>
+                <div class="exercise-item"><span class="exercise-num">7</span> Tres números suman 12. El doble del primero más el segundo = 10. El tercero = 2(primero) – segundo.</div>
+                <div class="exercise-item"><span class="exercise-num">8</span> x + y + z = 1 ; 2x + 2y + 2z = 2 ; x – y + z = 0. Resuelve y clasifica.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /unit-3 -->
+
+
+    <!-- ============================================================ -->
+    <!-- UNIDAD 4: IDENTIDADES TRIGONOMÉTRICAS -->
+    <!-- ============================================================ -->
+    <div class="unit-panel" id="unit-4">
+
+      <div class="unit-header reveal">
+        <div class="uh-left">
+          <div class="uh-icon" style="background:linear-gradient(135deg,#fa709a,#fee140)">
+            <i class="fa-solid fa-circle-half-stroke"></i>
+          </div>
+          <div class="uh-text">
+            <h2>Unidad 4 — Identidades Trigonométricas</h2>
+            <div class="uh-meta">
+              <span class="uh-badge" style="background:#fce7f3;color:#db2777"><i class="fa-solid fa-book-open"></i> 5 subtemas</span>
+              <span class="uh-badge" style="background:#fee2e2;color:#dc2626"><i class="fa-brands fa-youtube"></i> 5 videos</span>
+              <span class="uh-badge" style="background:#dcfce7;color:#16a34a"><i class="fa-solid fa-pen-to-square"></i> 40 ejercicios</span>
+              <span class="uh-badge" style="background:#fef3c7;color:#d97706"><i class="fa-solid fa-users"></i> Leonel · David · Janise</span>
+            </div>
+          </div>
+        </div>
+        <div class="uh-right">
+          <a href="identidades-trigonometricas-unidad4.pdf" download class="btn-pdf">
+            <i class="fa-solid fa-file-pdf"></i> Descargar guía PDF
+          </a>
+        </div>
+      </div>
+
+      <div class="subtopics">
+
+        <!-- 4.1 Razones básicas -->
+        <div class="subtopic-block reveal">
+          <div class="sb-header" onclick="toggleBlock(this)">
+            <div class="sb-title-row">
+              <div class="sb-num" style="background:#fce7f3;color:#db2777">1</div>
+              <div><h3>Razones Trigonométricas Básicas</h3><p>Sen, cos, tan y sus reciprocas desde triángulos</p></div>
+            </div>
+            <button class="sb-toggle"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div class="sb-body">
+            <div>
+              <div class="videos-label"><i class="fa-brands fa-youtube" style="color:red"></i> Video explicativo</div>
+              <div class="video-cards-row">
+                <div class="video-card" onclick="openVideo('7pUi5lvLf7c','¿Qué son las Identidades Trigonométricas?')">
+                  <div class="vc-thumb">
+                    <img src="https://img.youtube.com/vi/7pUi5lvLf7c/hqdefault.jpg" alt="" onerror="this.style.display='none'"/>
+                    <div class="vc-overlay"><div class="vc-play"><i class="fa-solid fa-play"></i></div></div>
+                    <span class="vc-type"><i class="fa-brands fa-youtube"></i> Video</span>
+                  </div>
+                  <div class="vc-body"><h4>¿Qué son las Identidades Trigonométricas?</h4><p>Introducción a razones y su relación con triángulos</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="exercises-section">
+              <h4><i class="fa-solid fa-pen-to-square"></i> Ejercicios de práctica</h4>
+              <div class="exercise-list">
+                <div class="exercise-item"><span class="exercise-num">1</span> Cateto opuesto = 5, hipotenusa = 13. Calcula sen(t), cos(t), tan(t).</div>
+                <div class="exercise-item"><span class="exercise-num">2</span> Si cos(t) = 3/5 (cuadrante I), halla sen(t) y tan(t).</div>
+                <div class="exercise-item"><span class="exercise-num">3</span> Calcula exactamente: sen(45°), cos(45°), tan(45°).</div>
+                <div class="exercise-item"><span class="exercise-num">4</span> Calcula exactamente: sen(30°), cos(30°), tan(60°).</div>
+                <div class="exercise-item"><span class="exercise-num">5</span> Si tan(t) = 4/3 (cuadrante I), halla la hipotenusa y las demás razones.</div>
+                <div class="exercise-item"><span class="exercise-num">6</span> Triángulo 30-60-90 con hipotenusa = 10. Halla los catetos.</div>
+                <div class="exercise-item"><span class="exercise-num">7</span> ¿Para qué ángulos es tan(t) indefinida? Justifica.</div>
+                <div class="exercise-item"><span class="exercise-num">8</span> Expresa csc(37°), sec(37°) y cot(37°) en términos de sen(37°) y cos(37°).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4.2 Identidades fundamentales -->
+        <div class="subtopic-block reveal">
+          <div class="sb-header" onclick="toggleBlock(this)">
+            <div class="sb-title-row">
+              <div class="sb-num" style="background:#fce7f3;color:#db2777">2</div>
+              <div><h3>Identidades Fundamentales</h3><p>Identidad pitagórica y sus derivadas</p></div>
+            </div>
+            <button class="sb-toggle"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div class="sb-body">
+            <div>
+              <div class="videos-label"><i class="fa-brands fa-youtube" style="color:red"></i> Video explicativo</div>
+              <div class="video-cards-row">
+                <div class="video-card" onclick="openVideo('PbvKVSWyvpI','Identidades Fundamentales')">
+                  <div class="vc-thumb">
+                    <img src="https://img.youtube.com/vi/PbvKVSWyvpI/hqdefault.jpg" alt="" onerror="this.style.display='none'"/>
+                    <div class="vc-overlay"><div class="vc-play"><i class="fa-solid fa-play"></i></div></div>
+                    <span class="vc-type"><i class="fa-brands fa-youtube"></i> Video</span>
+                  </div>
+                  <div class="vc-body"><h4>Identidades Fundamentales</h4><p>sen²+cos²=1 y sus derivadas demostradas</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="exercises-section">
+              <h4><i class="fa-solid fa-pen-to-square"></i> Ejercicios de práctica</h4>
+              <div class="exercise-list">
+                <div class="exercise-item"><span class="exercise-num">1</span> Si sen(t) = 0.6, halla cos(t) (cuadrante I) usando la identidad fundamental.</div>
+                <div class="exercise-item"><span class="exercise-num">2</span> Demuestra que 1 + tan²(t) = sec²(t).</div>
+                <div class="exercise-item"><span class="exercise-num">3</span> Demuestra que 1 + cot²(t) = csc²(t).</div>
+                <div class="exercise-item"><span class="exercise-num">4</span> Si sec(t) = 5/3 (cuadrante IV), halla tan(t).</div>
+                <div class="exercise-item"><span class="exercise-num">5</span> Simplifica: [1 – sen²(t)] / cos²(t)</div>
+                <div class="exercise-item"><span class="exercise-num">6</span> Simplifica: sen²(t) + cos²(t) + tan²(t)</div>
+                <div class="exercise-item"><span class="exercise-num">7</span> Verifica: [sen(t) + cos(t)]² = 1 + 2·sen(t)·cos(t)</div>
+                <div class="exercise-item"><span class="exercise-num">8</span> Si cot(t) = √3, halla sen(t) y cos(t) y verifica la identidad fundamental.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4.3 Identidades recíprocas -->
+        <div class="subtopic-block reveal">
+          <div class="sb-header" onclick="toggleBlock(this)">
+            <div class="sb-title-row">
+              <div class="sb-num" style="background:#fce7f3;color:#db2777">3</div>
+              <div><h3>Identidades Recíprocas</h3><p>csc = 1/sen, sec = 1/cos, cot = 1/tan</p></div>
+            </div>
+            <button class="sb-toggle"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div class="sb-body">
+            <div>
+              <div class="videos-label"><i class="fa-brands fa-youtube" style="color:red"></i> Video explicativo</div>
+              <div class="video-cards-row">
+                <div class="video-card" onclick="openVideo('3FjBlgSSlok','Identidades Recíprocas')">
+                  <div class="vc-thumb">
+                    <img src="https://img.youtube.com/vi/3FjBlgSSlok/hqdefault.jpg" alt="" onerror="this.style.display='none'"/>
+                    <div class="vc-overlay"><div class="vc-play"><i class="fa-solid fa-play"></i></div></div>
+                    <span class="vc-type"><i class="fa-brands fa-youtube"></i> Video</span>
+                  </div>
+                  <div class="vc-body"><h4>Identidades Recíprocas</h4><p>Aplicación de csc, sec y cot en simplificaciones</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="exercises-section">
+              <h4><i class="fa-solid fa-pen-to-square"></i> Ejercicios de práctica</h4>
+              <div class="exercise-list">
+                <div class="exercise-item"><span class="exercise-num">1</span> Si sen(t) = 5/13, calcula csc(t).</div>
+                <div class="exercise-item"><span class="exercise-num">2</span> Si cos(t) = √2/2, calcula sec(t).</div>
+                <div class="exercise-item"><span class="exercise-num">3</span> Si tan(t) = 3/4, calcula cot(t).</div>
+                <div class="exercise-item"><span class="exercise-num">4</span> Simplifica: csc(t) · sen(t)</div>
+                <div class="exercise-item"><span class="exercise-num">5</span> Simplifica: sec(t) · cos(t) – 1</div>
+                <div class="exercise-item"><span class="exercise-num">6</span> Demuestra que cot(t) · tan(t) = 1.</div>
+                <div class="exercise-item"><span class="exercise-num">7</span> Si csc(t) = 2, halla el ángulo t (primer cuadrante).</div>
+                <div class="exercise-item"><span class="exercise-num">8</span> Simplifica: [1/csc(t)]² + [1/sec(t)]²</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4.4 Identidades de cociente -->
+        <div class="subtopic-block reveal">
+          <div class="sb-header" onclick="toggleBlock(this)">
+            <div class="sb-title-row">
+              <div class="sb-num" style="background:#fce7f3;color:#db2777">4</div>
+              <div><h3>Identidades de Cociente</h3><p>tan(t) = sen/cos y cot(t) = cos/sen</p></div>
+            </div>
+            <button class="sb-toggle"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div class="sb-body">
+            <div>
+              <div class="videos-label"><i class="fa-brands fa-youtube" style="color:red"></i> Video explicativo</div>
+              <div class="video-cards-row">
+                <div class="video-card" onclick="openVideo('URVkxOtSb7w','Identidades de Cociente')">
+                  <div class="vc-thumb">
+                    <img src="https://img.youtube.com/vi/URVkxOtSb7w/hqdefault.jpg" alt="" onerror="this.style.display='none'"/>
+                    <div class="vc-overlay"><div class="vc-play"><i class="fa-solid fa-play"></i></div></div>
+                    <span class="vc-type"><i class="fa-brands fa-youtube"></i> Video</span>
+                  </div>
+                  <div class="vc-body"><h4>Identidades de Cociente</h4><p>Aplicaciones de tan y cot como cocientes</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="exercises-section">
+              <h4><i class="fa-solid fa-pen-to-square"></i> Ejercicios de práctica</h4>
+              <div class="exercise-list">
+                <div class="exercise-item"><span class="exercise-num">1</span> Simplifica: [sen(t)/cos(t)] · cos²(t)</div>
+                <div class="exercise-item"><span class="exercise-num">2</span> Simplifica: cos(t) · [tan(t) + cot(t)]</div>
+                <div class="exercise-item"><span class="exercise-num">3</span> Simplifica: sen(t) · cot(t)</div>
+                <div class="exercise-item"><span class="exercise-num">4</span> Demuestra que tan(t) · cot(t) = 1.</div>
+                <div class="exercise-item"><span class="exercise-num">5</span> Simplifica: [tan(t) · cos(t)] / sen(t)</div>
+                <div class="exercise-item"><span class="exercise-num">6</span> Expresa tan²(t) – sen²(t) en términos de sen(t) únicamente.</div>
+                <div class="exercise-item"><span class="exercise-num">7</span> Simplifica: sen²(t)/cos(t) + cos(t)</div>
+                <div class="exercise-item"><span class="exercise-num">8</span> Verifica: [tan(t) + cot(t)] = 1/[sen(t)·cos(t)]</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4.5 Simplificación -->
+        <div class="subtopic-block reveal">
+          <div class="sb-header" onclick="toggleBlock(this)">
+            <div class="sb-title-row">
+              <div class="sb-num" style="background:#fce7f3;color:#db2777">5</div>
+              <div><h3>Simplificación de Expresiones Trigonométricas</h3><p>Reduce al máximo usando todas las identidades conocidas</p></div>
+            </div>
+            <button class="sb-toggle"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div class="sb-body">
+            <div>
+              <div class="videos-label"><i class="fa-brands fa-youtube" style="color:red"></i> Video explicativo</div>
+              <div class="video-cards-row">
+                <div class="video-card" onclick="openVideo('ox1wH5OORn8','Simplificación de Identidades Trigonométricas')">
+                  <div class="vc-thumb">
+                    <img src="https://img.youtube.com/vi/ox1wH5OORn8/hqdefault.jpg" alt="" onerror="this.style.display='none'"/>
+                    <div class="vc-overlay"><div class="vc-play"><i class="fa-solid fa-play"></i></div></div>
+                    <span class="vc-type"><i class="fa-brands fa-youtube"></i> Video</span>
+                  </div>
+                  <div class="vc-body"><h4>Simplificación de Identidades</h4><p>Estrategias avanzadas con demostraciones paso a paso</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="exercises-section">
+              <h4><i class="fa-solid fa-pen-to-square"></i> Ejercicios de práctica</h4>
+              <div class="exercise-list">
+                <div class="exercise-item"><span class="exercise-num">1</span> [sen⁴(t) – cos⁴(t)] / [sen²(t) – cos²(t)]</div>
+                <div class="exercise-item"><span class="exercise-num">2</span> [1 – cos²(t)] · csc²(t)</div>
+                <div class="exercise-item"><span class="exercise-num">3</span> [tan(t) + 1]² – 2·tan(t)</div>
+                <div class="exercise-item"><span class="exercise-num">4</span> sen(t) · cos(t) · [tan(t) + cot(t)]</div>
+                <div class="exercise-item"><span class="exercise-num">5</span> [csc(t) – cot(t)] · [csc(t) + cot(t)]</div>
+                <div class="exercise-item"><span class="exercise-num">6</span> [sec²(t) – 1] / tan²(t)</div>
+                <div class="exercise-item"><span class="exercise-num">7</span> Demuestra: cos(t)/[1 – sen(t)] = sec(t) + tan(t)</div>
+                <div class="exercise-item"><span class="exercise-num">8</span> Demuestra: sen(t)/[1+cos(t)] + [1+cos(t)]/sen(t) = 2·csc(t)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /unit-4 -->
+
+  </div><!-- /units-main -->
+
+  <!-- VIDEO MODAL -->
+  <div class="video-modal" id="videoModal">
+    <div class="modal-backdrop" onclick="closeVideo()"></div>
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeVideo()"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-title" id="modalTitle">Cargando video...</div>
+      <div class="video-wrapper">
+        <iframe id="videoFrame" src="" frameborder="0" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+  <script>
+    // ---- UNIT TABS ----
+    function switchUnit(num) {
+      document.querySelectorAll('.unit-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.unit-panel').forEach(p => p.classList.remove('active'));
+      document.querySelector(`[data-unit="${num}"]`).classList.add('active');
+      document.getElementById(`unit-${num}`).classList.add('active');
+      window.scrollTo({ top: document.querySelector('.units-tabs-wrap').offsetTop - 72, behavior: 'smooth' });
+      // Re-trigger reveal on new panel
+      setTimeout(triggerReveal, 100);
+    }
+
+    // ---- SUBTOPIC ACCORDION ----
+    function toggleBlock(header) {
+      const body = header.nextElementSibling;
+      const isOpen = body.classList.contains('open');
+      header.classList.toggle('open', !isOpen);
+      body.classList.toggle('open', !isOpen);
+    }
+
+    // ---- VIDEO MODAL ----
+    function openVideo(videoId, title) {
+      document.getElementById('videoFrame').src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+      document.getElementById('modalTitle').textContent = title || 'Video educativo';
+      document.getElementById('videoModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeVideo() {
+      document.getElementById('videoModal').classList.remove('open');
+      document.getElementById('videoFrame').src = '';
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if(e.key==='Escape') closeVideo(); });
+
+    // ---- SCROLL REVEAL ----
+    function triggerReveal() {
+      const els = document.querySelectorAll('.reveal:not(.visible)');
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach((e, i) => {
+          if(e.isIntersecting) {
+            setTimeout(() => e.target.classList.add('visible'), i * 60);
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => obs.observe(el));
+    }
+    triggerReveal();
+
+    // ---- NAVBAR SCROLL ----
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+    });
+
+    // ---- HAMBURGER ----
+    document.getElementById('hamburger').addEventListener('click', function() {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // ---- URL HASH: abrir unidad desde enlace ----
+    const params = new URLSearchParams(window.location.search);
+    const unitParam = params.get('unit');
+    if(unitParam) {
+      const map = { algebra:1, plano:2, vectores:2, sistemas:3, trigonometria:4, identidades:4 };
+      if(map[unitParam]) switchUnit(map[unitParam]);
+    }
+  </script>
+</body>
+</html>
