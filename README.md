@@ -23,26 +23,4 @@ piensa/
 └── identidades-trigonometricas-unidad4.pdf ← Guía PDF Unidad 4
 ```
 
-## Cómo subir a Netlify (2 minutos)
 
-### Opción A — Arrastrar y soltar (más fácil)
-1. Ve a https://app.netlify.com/drop
-2. Selecciona TODOS los archivos de esta carpeta
-3. Arrástralos al área de drop
-4. ¡Listo! Netlify te dará una URL automática
-
-### Opción B — Desde GitHub
-1. Sube esta carpeta a un repositorio de GitHub
-2. Ve a https://netlify.com → "Add new site" → "Import from Git"
-3. Conecta el repositorio
-4. En "Publish directory" escribe: `.`
-5. Clic en "Deploy site"
-
-## Tecnologías
-- HTML5 · CSS3 · JavaScript vanilla
-- Google Fonts (Poppins + DM Serif Display)
-- Font Awesome 6.5
-- YouTube Embed API
-
-## Elaborado por
-Leonel · David · Janise — Matemática Aplicada 2025
